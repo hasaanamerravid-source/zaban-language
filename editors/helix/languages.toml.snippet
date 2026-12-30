@@ -1,0 +1,17 @@
+# Add this to ~/.config/helix/languages.toml
+# (Helix uses tree-sitter for highlighting; no Zabān grammar exists yet,
+#  but the language server provides diagnostics, completion and hover.)
+
+[[language]]
+name = "zaban"
+scope = "source.zaban"
+file-types = ["zb", "zaban"]
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["zaban-lsp"]
+
+[language-server.zaban-lsp]
+command = "zaban-lsp"
+# If not pip-installed, use the module form instead:
+# command = "python3"
+# args = ["-m", "zaban.lsp"]

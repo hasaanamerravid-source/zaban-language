@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zaban-lang"
+version = "1.1.0"
+description = "زبان Zabān — a programming language that works in Urdu (and Roman Urdu), with interpreter, REPL, LSP and editor support."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zabān Contributors" }]
+keywords = [
+    "urdu",
+    "programming-language",
+    "interpreter",
+    "repl",
+    "lsp",
+    "language-server",
+    "zaban",
+    "اردو",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Intended Audience :: Education",
+    "Topic :: Software Development :: Interpreters",
+    "Topic :: Software Development :: Localization",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+zaban = "zaban.cli:main"
+zaban-lsp = "zaban.lsp:main"
+zaban-translate = "zaban.translator:main"
+
+[project.urls]
+Homepage = "https://github.com/hasaanamerravid-source/zaban-language"
+Repository = "https://github.com/hasaanamerravid-source/zaban-language"
+Issues = "https://github.com/hasaanamerravid-source/zaban-language/issues"
+
+[tool.setuptools]
+packages = ["zaban"]
+
+[tool.setuptools.package-data]
+zaban = ["py.typed"]

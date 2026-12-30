@@ -1,0 +1,156 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Zabān",
+  "scopeName": "source.zaban",
+  "fileTypes": [
+    "zb",
+    "zaban"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#function-def"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#logic"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#control"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.zaban",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.line.double-slash.zaban",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.zaban",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.interpolated.zaban",
+          "begin": "[fFق]?\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "variable.interpolation.zaban",
+              "match": "\\{[^{}\\n]*\\}"
+            },
+            {
+              "include": "#escapes"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.zaban",
+          "begin": "[fFق]?'",
+          "end": "'",
+          "patterns": [
+            {
+              "include": "#escapes"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.curly.zaban",
+          "begin": "“",
+          "end": "”"
+        },
+        {
+          "name": "string.quoted.single.curly.zaban",
+          "begin": "‘",
+          "end": "’"
+        }
+      ]
+    },
+    "escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.zaban",
+          "match": "\\\\(?:[nrt0\\\\\\\"']|u[0-9a-fA-F]{4})"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.zaban",
+          "match": "(?<![\\p{L}\\p{N}_])(?:\\d+(?:\\.\\d+)?|۰۱۲۳۴۵۶۷۸۹+(?:[.٫][۰۱۲۳۴۵۶۷۸۹]+)?|٠١٢٣٤٥٦٧٨٩+(?:[.٫][٠١٢٣٤٥٦٧٨٩]+)?)(?![\\p{L}\\p{N}_])"
+        }
+      ]
+    },
+    "function-def": {
+      "match": "(?<![\\p{L}\\p{N}_])(فنکشن|کام|function|fun|fn|kaam)\\s+([\\p{L}_][\\p{L}\\p{N}_‌‍]*)(?![\\p{L}\\p{N}_])",
+      "captures": {
+        "1": {
+          "name": "keyword.declaration.function.zaban"
+        },
+        "2": {
+          "name": "entity.name.function.zaban"
+        }
+      }
+    },
+    "declarations": {
+      "name": "keyword.declaration.zaban",
+      "match": "(?<![\\p{L}\\p{N}_])(?:function|banao|rakho|فنکشن|kaam|بناؤ|رکھو|fun|let|var|کام|fn)(?![\\p{L}\\p{N}_])"
+    },
+    "logic": {
+      "name": "keyword.operator.logical.zaban",
+      "match": "(?<![\\p{L}\\p{N}_])(?:nahin|nahi|نہیں|and|aur|not|اور|or|ya|یا)(?![\\p{L}\\p{N}_])"
+    },
+    "constants": {
+      "name": "constant.language.zaban",
+      "match": "(?<![\\p{L}\\p{N}_])(?:false|jhoot|khali|none|null|sach|true|جھوٹ|خالی|سچ)(?![\\p{L}\\p{N}_])"
+    },
+    "control": {
+      "name": "keyword.control.zaban",
+      "match": "(?<![\\p{L}\\p{N}_])(?:continue|finally|include|chhodo|import|return|آخرکار|break|catch|likho|print|wapis|warna|while|درآمد|چھوڑو|agar|agla|bolo|else|kaho|mein|roko|skip|toro|اگلا|بطور|توڑو|روکو|لکھو|واپس|ورنہ|پکڑو|کوشش|for|har|jab|men|try|اگر|میں|کہو|as|if|in|جب|ہر)(?![\\p{L}\\p{N}_])"
+    },
+    "builtins": {
+      "name": "support.function.builtin.zaban",
+      "match": "(?<![\\p{L}\\p{N}_])(?:convert_code|extend_dict|raise_error|remove_key|translate|chabiyan|contains|includes|entries|poochho|replace|tarjuma|append|delete|lambai|length|mojood|mutlaq|nikalo|number|phenko|poocho|random|shamil|string|typeof|values|لمبائی|پھینکو|چابیاں|aqdar|badlo|floor|input|items|lower|merge|qisam|range|round|split|strip|taqat|throw|tukde|upper|zyada|اقدار|اوپری|ترجمہ|رینڈم|زیادہ|موجود|نکالو|پوچھو|adad|ceil|hadd|hazf|jodo|join|jore|keys|matn|push|read|trim|type|بدلو|جوڑو|جوڑے|شامل|طاقت|مطلق|نیچے|ٹکڑے|abs|gol|int|kam|len|max|min|num|pop|pow|str|zam|حذف|عدد|فرش|قسم|متن|ٹرم|چھت|گول|حد|ضم|کم)(?![\\p{L}\\p{N}_])"
+    },
+    "operators": {
+      "name": "keyword.operator.zaban",
+      "match": "\\.\\.|\\+=|-=|\\*=|/=|==|!=|<=|>=|[-+*/%=<>!]"
+    },
+    "punctuation": {
+      "name": "punctuation.zaban",
+      "match": "[{}()\\[\\],.:;،؛۔]"
+    }
+  }
+}

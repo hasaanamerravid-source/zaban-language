@@ -1,0 +1,76 @@
+{
+  "اگر / if": {
+    "prefix": ["اگر", "agar", "if"],
+    "body": ["اگر ${1:شرط} {", "    $0", "}"],
+    "description": "اگر/if statement"
+  },
+  "اگر ورنہ / if else": {
+    "prefix": ["اگرورنہ", "ifelse", "agarwarna"],
+    "body": [
+      "اگر ${1:شرط} {",
+      "    $2",
+      "} ورنہ {",
+      "    $0",
+      "}"
+    ],
+    "description": "if / else"
+  },
+  "جب / while": {
+    "prefix": ["جب", "jab", "while"],
+    "body": ["جب ${1:شرط} {", "    $0", "}"],
+    "description": "while loop"
+  },
+  "ہر / for": {
+    "prefix": ["ہر", "har", "for", "foreach"],
+    "body": ["ہر ${1:آئٹم} میں ${2:فہرست} {", "    $0", "}"],
+    "description": "for-each loop"
+  },
+  "فنکشن / function": {
+    "prefix": ["فنکشن", "function", "fn", "fun"],
+    "body": ["فنکشن ${1:نام}(${2:پیرامیٹرز}) {", "    $0", "}"],
+    "description": "function definition"
+  },
+  "کہو / print": {
+    "prefix": ["کہو", "kaho", "print"],
+    "body": ["کہو $0"],
+    "description": "print / say"
+  },
+  "رکھو / let": {
+    "prefix": ["رکھو", "rakho", "let", "var"],
+    "body": ["رکھو ${1:نام} = ${2:قدر}"],
+    "description": "variable declaration"
+  },
+  "ڈکشنری / dict": {
+    "prefix": ["dict", "ڈکشنری", "map", "object"],
+    "body": ["{ ${1:کلید}: ${2:قدر}$0 }"],
+    "description": "dictionary literal"
+  },
+  "کوشش / try": {
+    "prefix": ["کوشش", "try", "trycatch"],
+    "body": [
+      "کوشش {",
+      "    $1",
+      "} پکڑو ${2:غلطی} {",
+      "    $0",
+      "}"
+    ],
+    "description": "try / catch"
+  },
+  "درآمد / import": {
+    "prefix": ["درآمد", "import"],
+    "body": ["درآمد \"${1:ماڈیول}.zb\" بطور ${2:نام}"],
+    "description": "import module"
+  },
+  "FizzBuzz": {
+    "prefix": ["fizzbuzz", "فزبز"],
+    "body": [
+      "ہر i میں 1..30 {",
+      "    اگر i % 15 == 0 { کہو \"فزبز\" }",
+      "    ورنہ اگر i % 3 == 0 { کہو \"فز\" }",
+      "    ورنہ اگر i % 5 == 0 { کہو \"بز\" }",
+      "    ورنہ { کہو i }",
+      "}"
+    ],
+    "description": "FizzBuzz loop"
+  }
+}

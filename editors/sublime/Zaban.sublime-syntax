@@ -1,0 +1,80 @@
+%YAML 1.2
+---
+name: Zabān
+file_extensions: [zb, zaban]
+scope: source.zaban
+contexts:
+  main:
+    - include: comments
+    - include: strings
+    - include: numbers
+    - include: function-def
+    - include: keywords
+    - include: builtins
+    - include: operators
+  comments:
+    - match: '#.*$'
+      scope: comment.line.number-sign.zaban
+    - match: '//.*$'
+      scope: comment.line.double-slash.zaban
+    - match: '/\*'
+      scope: punctuation.definition.comment.begin.zaban
+      push:
+        - meta_scope: comment.block.zaban
+        - match: '\*/'
+          pop: true
+  strings:
+    - match: '[fFق]?"'
+      scope: punctuation.definition.string.begin.zaban
+      push: double_string
+    - match: "[fFق]?'"
+      scope: punctuation.definition.string.begin.zaban
+      push: single_string
+  double_string:
+    - meta_include_prototype: false
+    - meta_scope: string.quoted.double.zaban
+    - match: '\{'
+      scope: punctuation.section.interpolation.begin.zaban
+      push: interpolation
+    - match: '"'
+      scope: punctuation.definition.string.end.zaban
+      pop: true
+    - match: '\\.'
+      scope: constant.character.escape.zaban
+  single_string:
+    - meta_scope: string.quoted.single.zaban
+    - match: "'"
+      scope: punctuation.definition.string.end.zaban
+      pop: true
+    - match: '\\.'
+      scope: constant.character.escape.zaban
+  interpolation:
+    - meta_scope: variable.interpolation.zaban
+    - match: '\}'
+      scope: punctuation.section.interpolation.end.zaban
+      pop: true
+  numbers:
+      - match: "(?<![\\p{L}\\p{N}_])\\d+(?:\\.\\d+)?(?![\\p{L}\\p{N}_])"
+        scope: constant.numeric.zaban
+      - match: "(?<![\\p{L}\\p{N}_])[۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩]+(?:[.٫][۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩]+)?(?![\\p{L}\\p{N}_])"
+        scope: constant.numeric.zaban
+  function-def:
+    - match: "(?<![\\p{L}\\p{N}_])(فنکشن|کام|function|fun|fn|kaam)\\s+([\\p{L}_][\\p{L}\\p{N}_‌‍]*)(?![\\p{L}\\p{N}_])"
+      captures:
+        1: keyword.declaration.function.zaban
+        2: entity.name.function.zaban
+  keywords:
+      - match: "(?<![\\p{L}\\p{N}_])(?:function|banao|rakho|فنکشن|kaam|بناؤ|رکھو|fun|let|var|کام|fn)(?![\\p{L}\\p{N}_])"
+        scope: keyword.declaration.zaban
+      - match: "(?<![\\p{L}\\p{N}_])(?:continue|finally|include|chhodo|import|return|آخرکار|break|catch|likho|print|wapis|warna|while|درآمد|چھوڑو|agar|agla|bolo|else|kaho|mein|roko|skip|toro|اگلا|بطور|توڑو|روکو|لکھو|واپس|ورنہ|پکڑو|کوشش|for|har|jab|men|try|اگر|میں|کہو|as|if|in|جب|ہر)(?![\\p{L}\\p{N}_])"
+        scope: keyword.control.zaban
+      - match: "(?<![\\p{L}\\p{N}_])(?:nahin|nahi|نہیں|and|aur|not|اور|or|ya|یا)(?![\\p{L}\\p{N}_])"
+        scope: keyword.operator.logical.zaban
+      - match: "(?<![\\p{L}\\p{N}_])(?:false|jhoot|khali|none|null|sach|true|جھوٹ|خالی|سچ)(?![\\p{L}\\p{N}_])"
+        scope: constant.language.zaban
+  builtins:
+      - match: "(?<![\\p{L}\\p{N}_])(?:convert_code|extend_dict|raise_error|remove_key|translate|chabiyan|contains|includes|entries|poochho|replace|tarjuma|append|delete|lambai|length|mojood|mutlaq|nikalo|number|phenko|poocho|random|shamil|string|typeof|values|لمبائی|پھینکو|چابیاں|aqdar|badlo|floor|input|items|lower|merge|qisam|range|round|split|strip|taqat|throw|tukde|upper|zyada|اقدار|اوپری|ترجمہ|رینڈم|زیادہ|موجود|نکالو|پوچھو|adad|ceil|hadd|hazf|jodo|join|jore|keys|matn|push|read|trim|type|بدلو|جوڑو|جوڑے|شامل|طاقت|مطلق|نیچے|ٹکڑے|abs|gol|int|kam|len|max|min|num|pop|pow|str|zam|حذف|عدد|فرش|قسم|متن|ٹرم|چھت|گول|حد|ضم|کم)(?![\\p{L}\\p{N}_])"
+        scope: support.function.builtin.zaban
+  operators:
+    - match: '\.\.|\+\=|\-\=|\*\=|/\=|==|!=|<=|>=|[-+*/%=<>!]'
+      scope: keyword.operator.zaban

@@ -1,0 +1,40 @@
+# ============================================================
+#  Example 09: Roman-Urdu / English keywords
+#  Same language, ASCII keyboard — every Urdu keyword has an alias.
+#  Run:  python3 -m zaban examples/09_roman_urdu.zb
+# ============================================================
+
+kaho "Roman Urdu mein bhi Zabaan chalta hai!"
+
+rakho names = ["Ali", "Sara", "Ahmed"]
+har name in names {
+    kaho "Hello,", name
+}
+
+fn square(n) {
+    wapis n * n
+}
+
+har i in 1..5 {
+    kaho i, "ka square =", square(i)
+}
+
+rakho total = 0
+rakho i = 1
+jab i <= 10 {
+    total += i
+    i += 1
+}
+kaho "1..10 ka total:", total
+
+agar total > 50 {
+    kaho "Total bara hai"
+} warna {
+    kaho "Total chhota hai"
+}
+
+# Boolean logic aliases
+rakho ready = sach
+agar ready aur total == 55 {
+    kaho "Sab kuch theek hai!"
+}
