@@ -100,12 +100,29 @@ _RAW_KEYWORDS: dict[str, str] = {
     "کوشش": TT.TRY,
     "پکڑو": TT.CATCH,
     "آخرکار": TT.FINALLY,
+    "ملائیں": TT.MATCH,
+    "صورت": TT.CASE,
+    "ورنہ_اگر": TT.ELIF,
+    # extra natural aliases (design review §3)
+    "پرنٹ": TT.PRINT,
+    "بولو": TT.PRINT,
+    "صحیح": TT.TRUE,
+    "کوئی_نہیں": TT.NULL,
+    "ختم": TT.BREAK,
+    "جاری_رکھو": TT.CONTINUE,
     "import": TT.IMPORT,
     "include": TT.IMPORT,
     "as": TT.AS,
     "try": TT.TRY,
     "catch": TT.CATCH,
     "finally": TT.FINALLY,
+    "match": TT.MATCH,
+    "milayein": TT.MATCH,
+    "case": TT.CASE,
+    "surat": TT.CASE,
+    "elif": TT.ELIF,
+    "warna_agar": TT.ELIF,
+    "jari_rakho": TT.CONTINUE,
 }
 
 KEYWORDS: dict[str, str] = {fold_word(k): v for k, v in _RAW_KEYWORDS.items()}
@@ -221,6 +238,22 @@ class Lexer:
             dv = digit_value(ch)
             if dv is not None:
                 self._read_number(start_line, start_col)
+                continue
+
+            # triple-quoted multi-line strings: """...""" / '''...'''
+            # optionally f-prefixed (f""" ... {expr} ... """)
+            _is_f3 = ch in ("f", "F", "ق")
+            _qpos = 1 if _is_f3 else 0
+            if (
+                self._peek(_qpos) in _QUOTE_CLOSE
+                and self._peek(_qpos + 1) == self._peek(_qpos)
+                and self._peek(_qpos + 2) == self._peek(_qpos)
+            ):
+                _q3 = self._peek(_qpos)
+                if _is_f3:
+                    self._advance()  # prefix
+                self._advance(); self._advance(); self._advance()  # opening qqq
+                self._read_triple_body(start_line, start_col, _q3, _is_f3)
                 continue
 
             # interpolated strings: f"..." or ق"..."
@@ -355,6 +388,30 @@ class Lexer:
         else:
             self._add(TT.IDENT, canonical, line, col)
 
+    def _read_triple_body(
+        self, line: int, col: int, quote: str, interpolated: bool
+    ) -> None:
+        """Read the body of a triple-quoted string (opening quotes consumed)."""
+        raw: list[str] = []
+        while True:
+            ch = self._peek()
+            if ch == "\0":
+                raise ZabaanLexError(
+                    "تین اقتباسی نشان والی تار بند نہیں ہوئی",
+                    "Unterminated triple-quoted string",
+                    line, col,
+                )
+            if ch == quote and self._peek(1) == quote and self._peek(2) == quote:
+                self._advance(); self._advance(); self._advance()
+                break
+            raw.append(ch)
+            self._advance()
+        body = "".join(raw)
+        if interpolated:
+            self._add(TT.FSTRING, interp_segments(body), line, col)
+        else:
+            self._add(TT.STRING, decode_escapes(body), line, col)
+
     def _read_fstring(self, line: int, col: int) -> None:
         """Read an interpolated string: ``f"..."`` / ``ق"..."``.
 
@@ -373,7 +430,8 @@ class Lexer:
 
         def flush_literal() -> None:
             if literal:
-                segments.append(("t", "".join(literal)))
+                # Decode escapes so f-strings behave like plain strings.
+                segments.append(("t", decode_escapes("".join(literal))))
                 literal.clear()
 
         while True:
@@ -519,6 +577,85 @@ class Lexer:
             out.append(ch)
             self._advance()
         self._add(TT.STRING, "".join(out), line, col)
+
+
+def decode_escapes(text: str) -> str:
+    """Decode the usual backslash escapes; real newlines are preserved."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    simple = {"n": "\n", "t": "\t", "r": "\r", "0": "\0",
+              "\\": "\\", '"': '"', "'": "'"}
+    while i < n:
+        c = text[i]
+        if c == "\\" and i + 1 < n:
+            e = text[i + 1]
+            if e == "u" and i + 5 < n and all(
+                x in "0123456789abcdefABCDEF" for x in text[i + 2:i + 6]
+            ):
+                out.append(chr(int(text[i + 2:i + 6], 16)))
+                i += 6
+                continue
+            out.append(simple.get(e, e))
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def interp_segments(body: str) -> list[tuple[str, str]]:
+    """Split a triple-quoted interpolated body into ('t'|'e', text) segments.
+
+    Braces nested inside the expression (and quotes within it) are respected.
+    """
+    segs: list[tuple[str, str]] = []
+    lit: list[str] = []
+    i, n = 0, len(body)
+
+    def flush() -> None:
+        if lit:
+            segs.append(("t", decode_escapes("".join(lit))))
+            lit.clear()
+
+    while i < n:
+        c = body[i]
+        if c == "{" and i + 1 < n and body[i + 1] == "{":
+            lit.append("{"); i += 2; continue
+        if c == "}" and i + 1 < n and body[i + 1] == "}":
+            lit.append("}"); i += 2; continue
+        if c == "{":
+            flush()
+            i += 1
+            depth = 1
+            start = i
+            quote: str | None = None
+            while i < n and depth > 0:
+                ch = body[i]
+                if quote is not None:
+                    if ch == "\\" and i + 1 < n:
+                        i += 2; continue
+                    if ch == quote:
+                        quote = None
+                    i += 1; continue
+                if ch in ('"', "'"):
+                    quote = ch; i += 1; continue
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            expr = body[start:i]
+            if i < n and body[i] == "}":
+                i += 1
+            segs.append(("e", expr))
+            continue
+        lit.append(c)
+        i += 1
+    flush()
+    return segs
 
 
 def tokenize(source: str) -> list[Token]:

@@ -37,6 +37,9 @@ class TT:
     TRY = "TRY"
     CATCH = "CATCH"
     FINALLY = "FINALLY"
+    ELIF = "ELIF"
+    MATCH = "MATCH"
+    CASE = "CASE"
 
     # operators
     PLUS = "PLUS"

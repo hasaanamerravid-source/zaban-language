@@ -78,6 +78,11 @@ library, examples and a test suite. You can write it in **Urdu script**
   - numbers, strings, booleans, null, lists
   - arithmetic, comparison, logical operators, inclusive `..` range, `in`
   - `if / else if / else`, `while`, `for-each`, `break`, `continue`
+  - `match` / `صورت` with an optional default
+  - multi-line strings: `"""..."""` (plain or `f"""..."""` with interpolation)
+  - destructuring: `رکھو [a، b] = [1, 2]` and `رکھو {x: a} = {...}`
+  - file I/O (`فائل_پڑھو` / `فائل_لکھو`) and JSON (`جے_پڑھو` /
+    `جے_لکھو`) built-ins
   - functions, parameters, return values, recursion, **closures**
   - list indexing (including negative indices) and index assignment
   - **dictionaries / objects** (`{نام: "علی"}`) with dot & bracket access,
@@ -218,6 +223,11 @@ python3 -m zaban hello.zb
 # for-each over a list
 ⁦ہر⁩ ⁦پھل⁩ ⁦میں⁩ ["سیب", "کیلا", "آم"] {
     ⁦کہو⁩ ⁦پھل⁩
+}
+
+# indexed for: (item، index)
+⁦ہر⁩ (⁦i⁩، ⁦قدر⁩) ⁦میں⁩ [10, 20, 30] {
+    ⁦کہو⁩ i، قدر
 }
 
 # inclusive range 1..5
@@ -405,9 +415,19 @@ identical output.
 | `نہیں` | `nahi`, `nahin`, `not` | logical not |
 | `توڑو`, `روکو` | `toro`, `roko`, `break` | break loop |
 | `چھوڑو`, `اگلا` | `chhodo`, `skip`, `agla`, `continue` | continue loop |
+| `ورنہ_اگر` | `warna_agar`, `elif` | ورنہ اگر / else if |
+| `ملائیں` | `match`, `milayein` | موڈ / match |
+| `صورت` | `case`, `surat` | صورت / case |
+| `پرنٹ` | `print`, `bol` | پرنٹ / print |
+| `بولو` | `print` | پرنٹ / print (roman-urdu) |
+| `صحیح` | `true` | صحیح / true |
+| `کوئی_نہیں` | `null`, `none` | کوئی_نہیں / null |
+| `ختم` | `break` | ختم / break |
+| `جاری_رکھو` | `continue` | جاری_رکھو / continue |
 
 > `جاری` کو **continue** کا لفظ نہیں بنایا گیا تاکہ یہ عام لفظ متغیر کے نام
-> کے لیے آزاد رہے۔ continue کے لیے `چھوڑو` یا `اگلا` استعمال کریں۔
+> کے لیے آزاد رہے۔ continue کے لیے `چھوڑو`، `اگلا` یا `جاری_رکھو` استعمال
+> کریں۔
 
 ---
 
@@ -474,6 +494,10 @@ identical output.
 | `ضم(d, other)` | `merge` | ڈکشنری ضم کریں |
 | `پھینکو(v)` | `throw` | استثنا پھینکیں |
 | `ترجمہ(code, to?)` | `translate` | کوڈ کا ترجمہ (اردو/انگریزی/رومن) |
+| `فائل_پڑھو(مسداد)` | `read_file` | فائل کا مواد (متن) |
+| `فائل_لکھو(مسداد, متن)` | `write_file` | فائل میں متن لکھیں |
+| `جے_پڑھو(متن)` | `json_parse`, `parse_json` | JSON متن پڑھیں (ڈکشنری/فہرست/اعداد) |
+| `جے_لکھو(قدر)` | `json_stringify`, `stringify_json` | قدر کو JSON متن بنائیں |
 
 ---
 

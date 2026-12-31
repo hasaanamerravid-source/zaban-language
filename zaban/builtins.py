@@ -342,6 +342,108 @@ def b_translate(interp, args):
 
 
 # ---------------------------------------------------------------------------
+# File I/O and JSON (stdlib additions from the design review)
+# ---------------------------------------------------------------------------
+def _zab_to_py(v: Any) -> Any:
+    """Convert a Zabān value (lists / ZDict / primitives) to plain Python."""
+    if isinstance(v, ZDict):
+        return {k: _zab_to_py(v.get(k)) for k in v.keys()}
+    if isinstance(v, list):
+        return [_zab_to_py(x) for x in v]
+    return v
+
+
+def _py_to_zab(v: Any) -> Any:
+    """Convert plain Python data (dict / list / primitives) to Zabān."""
+    if isinstance(v, dict):
+        d = ZDict()
+        for k, val in v.items():
+            d.set(k, _py_to_zab(val))
+        return d
+    if isinstance(v, list):
+        return [_py_to_zab(x) for x in v]
+    return v
+
+
+def _need_str_path(args: list[Any], idx: int = 0) -> str:
+    v = args[idx]
+    if not isinstance(v, str):
+        raise ZabaanRuntimeError(
+            f"فائل کا نام متن ہونا چاہیے، لیکن {type_name(v)}",
+            f"File path must be a string, got {type_name(v)}",
+        )
+    return v
+
+
+def b_read_file(interp, args: list[Any]) -> Any:
+    path = _need_str_path(args, 0)
+    from pathlib import Path
+
+    p = Path(path)
+    if not p.exists():
+        raise ZabaanRuntimeError(
+            f"فائل موجود نہیں: {path}",
+            f"File not found: {path}",
+        )
+    return p.read_text(encoding="utf-8")
+
+
+def b_write_file(interp, args: list[Any]) -> Any:
+    if len(args) < 2:
+        raise ZabaanRuntimeError(
+            "فائل_لکھو کے لیے مسداد (مسداد 1) ضروری ہے",
+            "write_file needs (path, content)",
+        )
+    path = _need_str_path(args, 0)
+    content = args[1]
+    if not isinstance(content, str):
+        raise ZabaanRuntimeError(
+            "فائل میں متن لکھنا ہے، لیکن دیا گیا متن متن نہیں",
+            "write_file writes text, content must be a string",
+        )
+    from pathlib import Path
+
+    Path(path).write_text(content, encoding="utf-8")
+    return None
+
+
+def b_json_load(interp, args: list[Any]) -> Any:
+    if not args:
+        raise ZabaanRuntimeError(
+            "جے_پڑھو کے لیے متن ضروری ہے",
+            "json load needs a text argument",
+        )
+    text = args[0]
+    if not isinstance(text, str):
+        raise ZabaanRuntimeError(
+            "JSON متن متن ہونا چاہیے، لیکن متن نہیں",
+            "JSON input must be a string",
+        )
+    import json as _json
+
+    try:
+        data = _json.loads(text)
+    except Exception as exc:
+        raise ZabaanRuntimeError(
+            f"جے نامکمل ہے: {exc}",
+            f"Invalid JSON: {exc}",
+        )
+    return _py_to_zab(data)
+
+
+def b_json_dump(interp, args: list[Any]) -> Any:
+    if not args:
+        raise ZabaanRuntimeError(
+            "جے_لکھو کے لیے قدرت چاہیے",
+            "json dump needs a value argument",
+        )
+    import json as _json
+
+    data = _zab_to_py(args[0])
+    return _json.dumps(data, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------------------
 # Registration table: (names, arity, implementation)
 # arity: int = exact; (min, max) with max=None = unbounded above
 # ---------------------------------------------------------------------------
@@ -376,6 +478,10 @@ SPECS: list[tuple[list[str], "int | tuple[int, int | None]", Callable]] = [
     (["ضم", "zam", "merge", "extend_dict"], 2, b_merge),
     (["پھینکو", "phenko", "throw", "raise_error"], (0, 1), b_throw),
     (["ترجمہ", "tarjuma", "translate", "convert_code"], (1, 3), b_translate),
+    (["فائل_پڑھو", "filepadho", "read_file"], 1, b_read_file),
+    (["فائل_لکھو", "fileladho", "write_file"], 2, b_write_file),
+    (["جے_پڑھو", "jepadho", "json_parse", "parse_json"], 1, b_json_load),
+    (["جے_لکھو", "jeldho", "json_stringify", "stringify_json"], 1, b_json_dump),
 ]
 
 

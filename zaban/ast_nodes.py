@@ -58,6 +58,31 @@ class ForStmt(Node):
     var_name: str = ""
     iterable: Any = None
     body: list[Any] = field(default_factory=list)
+    # indexed form: ہر (i، قدر) میں فہرست
+    indexed: bool = False
+    name2: "str | None" = None
+
+
+@dataclass
+class DestructureStmt(Node):
+    # pattern is a nested tuple tree:
+    #   ("name", name) | ("list", [patterns]) | ("dict", [(key, name), ...])
+    pattern: Any = None
+    value: Any = None
+    declare: bool = True   # True: رکھو (define), False: assign existing names
+
+
+@dataclass
+class MatchCase(Node):
+    # values == None means the default case (ورنہ)
+    values: "list | None" = None
+    body: list[Any] = field(default_factory=list)
+
+
+@dataclass
+class MatchStmt(Node):
+    subject: Any = None
+    cases: list[Any] = field(default_factory=list)
 
 
 @dataclass
@@ -152,6 +177,26 @@ class TryStmt(Node):
     catch_name: "str | None" = None
     catch_body: "list | None" = None
     finally_body: "list | None" = None
+
+
+@dataclass
+class DestructureStmt(Node):
+    # pattern: ('name', name) for list element, ('dict', key, var) for dict entry
+    pattern: Any = None
+    value: Any = None
+
+
+@dataclass
+class MatchCase(Node):
+    values: "list | None" = None
+    body: list = field(default_factory=list)
+
+
+@dataclass
+class MatchStmt(Node):
+    subject: Any = None
+    cases: list = field(default_factory=list)
+    default: "list | None" = None
 
 
 @dataclass

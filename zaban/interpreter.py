@@ -109,6 +109,59 @@ class Interpreter:
             env.define(stmt.name, value)
             return
 
+        if isinstance(stmt, ast.DestructureStmt):
+            value = self._eval(stmt.value, env)
+            if isinstance(value, (dict, ZDict)):
+                for entry in stmt.pattern:
+                    # entry is ('dict', key, var)
+                    key, var = entry[1], entry[2]
+                    if key in value:
+                        if isinstance(value, ZDict):
+                            env.define(var, value.get(key))
+                        else:
+                            env.define(var, value[key])
+                    else:
+                        raise ZabaanRuntimeError(
+                            f"کلید «{key}» موجود نہیں ہے",
+                            f"Key {key!r} not found in destructuring target",
+                            stmt.line,
+                        )
+            elif isinstance(value, (list, tuple)):
+                for i, entry in enumerate(stmt.pattern):
+                    if entry[0] == "name":
+                        var = entry[1]
+                        if i < len(value):
+                            env.define(var, value[i])
+                        else:
+                            raise ZabaanRuntimeError(
+                                f"دوردری تھا: صرف {i} عناصر موجود ہیں لیکن {len(stmt.pattern)} نام",
+                                f"Destructuring had {len(stmt.pattern)} names but the list has only {i} items",
+                                stmt.line,
+                            )
+            else:
+                raise ZabaanRuntimeError(
+                    "دوردری لیے ایک فہرست یا ڈکشنری چاہیے",
+                    "Destructuring requires a list or dict on the right",
+                    stmt.line,
+                )
+            return
+
+        if isinstance(stmt, ast.MatchStmt):
+            subject = self._eval(stmt.subject, env)
+            matched = False
+            for case in stmt.cases:
+                for pat_node in case.values:
+                    pat_val = self._eval(pat_node, env)
+                    if values_equal(subject, pat_val):
+                        self._exec_block(case.body, env)
+                        matched = True
+                        break
+                if matched:
+                    break
+            if not matched and stmt.default is not None:
+                self._exec_block(stmt.default, env)
+            return
+
         if isinstance(stmt, ast.Assign):
             self._exec_assign(stmt, env)
             return
@@ -138,9 +191,11 @@ class Interpreter:
         if isinstance(stmt, ast.ForStmt):
             iterable = self._eval(stmt.iterable, env)
             items = self._as_iterable(iterable, stmt.line)
-            for item in items:
+            for i, item in enumerate(items):
                 loop_env = Environment(parent=env)
                 loop_env.define(stmt.var_name, item)
+                if stmt.indexed and stmt.name2 is not None:
+                    loop_env.define(stmt.name2, i)
                 try:
                     self._exec_block(stmt.body, loop_env)
                 except ContinueSignal:

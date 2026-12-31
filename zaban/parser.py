@@ -127,6 +127,27 @@ class Parser:
         if self._match(TT.TRY):
             return self._try_stmt(tok.line)
 
+        if self._match(TT.MATCH):
+            line = tok.line
+            subject = self._expression()
+            cases = []
+            while True:
+                self._skip_terminators()
+                if self._match(TT.CASE):
+                    line = self._cur().line
+                    pattern = self._expression()
+                    body = self._block()
+                    cases.append(ast.MatchCase(values=[pattern], body=body))
+                else:
+                    break
+            # Check for default case (ورنہ) after all cases
+            self._skip_terminators()
+            if self._match(TT.ELSE):
+                default_body = self._block()
+                return ast.MatchStmt(line=line, subject=subject, cases=cases, default=default_body)
+            # No default → no extra body
+            return ast.MatchStmt(line=line, subject=subject, cases=cases, default=None)
+
         expr = self._expression()
         # Assignment is both a statement and an expression; when it appears
         # at statement level keep the AST clean.
@@ -135,6 +156,49 @@ class Parser:
         return ast.ExprStmt(line=expr.line, expr=expr)
 
     def _let_decl(self, line: int) -> ast.VarDecl:
+        # Check for destructuring pattern (list or dict) first
+        if self._match(TT.LBRACKET):
+            # Parse list destructuring: [name1, name2, ...]
+            pattern = []
+            # consume the '['
+            while not self._check(TT.RBRACKET):
+                if not self._check(TT.IDENT):
+                    raise ZabaanParseError(
+                        "فہرست میں نام لازمی ہے",
+                        "Name required in list destructuring",
+                        line, self._cur().col,
+                    )
+                name = self._advance().value
+                pattern.append(('name', name))
+                if not self._match(TT.COMMA) and not self._check(TT.RBRACKET):
+                    raise ZabaanParseError(
+                        "فہرست میں نام علیحدہ ہونی چاہئیں",
+                        "List destructuring requires comma-separated names",
+                        line, self._cur().col,
+                    )
+            self._expect(TT.RBRACKET, "فہرست کے اختتام پر «]»")
+            self._expect(TT.ASSIGN, "لازمی ہے")
+            value = self._expression()
+            return ast.DestructureStmt(line=line, pattern=pattern, value=value)
+        if self._match(TT.LBRACE):
+            # Parse dict destructuring: {key1: name1, key2: name2, ...}
+            pattern = []
+            while not self._check(TT.RBRACE):
+                key_tok = self._expect(TT.IDENT, "کلید")
+                self._expect(TT.COLON, "کلید کے بعد :")
+                name = self._expect(TT.IDENT, "نام لازمی").value
+                pattern.append(('dict', key_tok.value, name))
+                if not self._match(TT.COMMA) and not self._check(TT.RBRACE):
+                    raise ZabaanParseError(
+                        "ڈکشنری میں کلید: نام پارے درکار ہیں",
+                        "Dict destructuring requires key: name pairs",
+                        line, self._cur().col,
+                    )
+            self._expect(TT.RBRACE, "ڈکشنری کے اختتام پر «}»")
+            self._expect(TT.ASSIGN, "لازمی ہے")
+            value = self._expression()
+            return ast.DestructureStmt(line=line, pattern=pattern, value=value)
+        # Normal variable declaration
         name_tok = self._expect(TT.IDENT, "«رکھو» کے بعد متغیر کا نام")
         value = None
         if self._match(TT.ASSIGN):
@@ -173,13 +237,26 @@ class Parser:
         """
         save = self.pos
         self._skip_terminators()
+        # elif chain may start without a bare «ورنہ»: «ورنہ_اگر» directly.
+        if self._match(TT.ELIF):
+            elif_tok = self.tokens[self.pos - 1]
+            line = elif_tok.line
+            condition = self._expression()
+            then_body = self._block()
+            else_body = self._parse_else_branch()
+            elif_node = ast.IfStmt(
+                line=line, condition=condition, then_body=then_body,
+                else_body=else_body,
+            )
+            return [elif_node]
         if not self._match(TT.ELSE):
             self.pos = save
             return None
-        # Allow a line break between «ورنہ» and the block / next «اگر».
+        # Allow a line break between «ورنہ» and the block / next keyword.
         self._skip_terminators()
         if self._match(TT.IF):
             return [self._if_stmt(line=self._cur().line)]
+        # regular else → block
         return self._block()
 
     def _while_stmt(self, line: int) -> ast.WhileStmt:
@@ -188,6 +265,20 @@ class Parser:
         return ast.WhileStmt(line=line, condition=condition, body=body)
 
     def _for_stmt(self, line: int) -> ast.ForStmt:
+        if self._check(TT.LPAREN):
+            # indexed form: ہر (i، قدر) میں iterable
+            self._advance()  # (
+            i_tok = self._expect(TT.IDENT, "پہلا نام (i)")
+            self._expect(TT.COMMA, "دوسرے نام کے بعد ،")
+            idx_tok = self._expect(TT.IDENT, "دوسرا نام (قدر)")
+            self._expect(TT.RPAREN, "ایڈیکسڈ نامزوں کے بعد «)»")
+            self._expect(TT.IN, "«میں» (in)")
+            iterable = self._expression()
+            body = self._block()
+            return ast.ForStmt(
+                line=line, var_name=i_tok.value, iterable=iterable,
+                body=body, indexed=True, name2=idx_tok.value,
+            )
         var_tok = self._expect(TT.IDENT, "«ہر» کے بعد متغیر کا نام")
         self._expect(TT.IN, "متغیر کے بعد «میں» (in)")
         iterable = self._expression()
