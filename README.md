@@ -150,7 +150,7 @@ python3 -m pip install -e .
 # install editor support (VS Code family + Vim/Neovim)
 bash editors/install.sh
 
-# run the test suite (180 tests)
+# run the test suite (181 tests)
 python3 -m unittest discover -s tests -v
 ```
 
@@ -655,7 +655,7 @@ bash demo.sh
 
 ## ٹیسٹ / Tests
 
-`tests/` میں **180 ٹیسٹ** پانچ فائلوں میں ہیں:
+`tests/` میں **181 ٹیسٹ** اٹھ فائلوں میں ہیں:
 
 * `test_language.py` — بنیادی زبان (لفظیات، نحو، تشریح، غلطیاں، مثالیں، CLI)
 * `test_advanced.py` — ڈکشنری، try/catch/finally، ماڈیولز، انٹرپولیشن
@@ -704,7 +704,7 @@ zaban-language/
 │   ├── build_editors.py   # regenerates highlighters from live keyword tables
 │   └── install.sh
 ├── examples/              # 13 numbered programs (.zb) + riyazi.zb module
-├── tests/                 # unittest suite (180 tests, 6 files)
+├── tests/                 # unittest suite (181 tests, 8 files)
 ├── run.py                 # launcher: python3 run.py file.zb
 ├── demo.sh                # run all examples with sample input
 ├── pyproject.toml         # pip install -e .  -> zaban / zaban-lsp / zaban-translate
