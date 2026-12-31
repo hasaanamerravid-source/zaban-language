@@ -87,8 +87,11 @@
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.setAttribute("data-label", btn.textContent);
     btn.addEventListener("click", function () {
-      var block = btn.closest(".terminal, .code-card, .copy-wrap");
-      var code = block ? block.querySelector("code, pre") : null;
+      var block = btn.closest(".terminal, .term, .code-card, .copy-wrap") || document;
+      var activePanel = block.querySelector(".code-panel.active");
+      var code = activePanel
+        ? activePanel.querySelector("code, pre")
+        : block.querySelector("code, pre");
       if (code) copyText(code.innerText || code.textContent, btn);
     });
   });

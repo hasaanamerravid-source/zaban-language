@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>زبان Zabān — a programming language that works in Urdu</title>
-  <meta name="description" content="Zabān (زبان) is a real programming language you can write in Urdu — also Roman Urdu and English. Interpreter, REPL, code translator, LSP and editor support." />
+  <title>زبان Zabān — a programming language in Urdu</title>
+  <meta name="description" content="Zabān (زبان) is a real programming language you can write in Urdu — also Roman Urdu and English. Interpreter, code translator, LSP and editor support." />
   <meta name="theme-color" content="#f4eee1" />
-
   <meta property="og:type" content="website" />
   <meta property="og:title" content="زبان Zabān — programming in Urdu" />
   <meta property="og:description" content="A complete Urdu-first programming language: interpreter, translator, LSP, VS Code extension and 13 examples." />
@@ -14,46 +13,32 @@
   <meta property="og:url" content="https://hasaanamerravid-source.github.io/zaban-language/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://hasaanamerravid-source.github.io/zaban-language/assets/preview.png" />
-
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ============================== NAV ============================== -->
+  <!-- ===================== NAV ===================== -->
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="Zabān home">
-        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="#c06a45"/>
-          <circle cx="12" cy="12" r="2.1" fill="#f4eee1"/>
-        </svg>
-        <span class="brand-name">
-          <span class="b-ur" lang="ur">زبان</span>
-          <span class="b-la">Zabān<span class="dot">.</span></span>
-          <span class="b-ver">v1.1.0</span>
-        </span>
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="#c06a45"/><circle cx="12" cy="12" r="2" fill="#f4eee1"/></svg>
+        <span class="brand-ur" lang="ur">زبان</span>
+        <span class="brand-la">Zabān</span>
       </a>
-
-      <nav>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#translate">Translator</a></li>
-          <li><a href="#editors">Editors</a></li>
-          <li><a href="#examples">Examples</a></li>
-          <li><a href="https://github.com/hasaanamerravid-source/zaban-language#readme" rel="noopener">Guide</a></li>
-          <li class="nav-cta">
-            <a class="btn btn-outline" href="https://github.com/hasaanamerravid-source/zaban-language" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-              GitHub
-            </a>
-          </li>
-        </ul>
+      <nav class="nav-links" id="nav-links">
+        <a href="#code"><span class="n-ur" lang="ur">نمونہ</span> Code</a>
+        <a href="#translate"><span class="n-ur" lang="ur">مترجم</span> Translate</a>
+        <a href="#examples"><span class="n-ur" lang="ur">مثالیں</span> Examples</a>
+        <a href="#get"><span class="n-ur" lang="ur">حاصل</span> Get</a>
+        <a class="nav-gh" href="https://github.com/hasaanamerravid-source/zaban-language" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
       </nav>
-
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -62,395 +47,310 @@
 
   <main id="top">
 
-    <!-- ============================== HERO ============================== -->
+    <!-- ===================== HERO ===================== -->
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow reveal">
-          <svg class="rosette" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
-          URDU-FIRST · ROMAN URDU · ENGLISH
-        </p>
-        <div class="hero-title reveal">
-          <h1 class="hero-ur" lang="ur" dir="rtl">زبان</h1>
-          <div class="hero-la">Zabān<span class="dot">.</span></div>
-        </div>
-        <p class="hero-tag reveal">
-          A small but <em>real programming language</em> that runs in Urdu —
-          with an interpreter, a live code translator, an LSP editor server,
-          and a calm little ecosystem.
-        </p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="https://github.com/hasaanamerravid-source/zaban-language">
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            View on GitHub
-          </a>
-          <a class="btn btn-outline" href="https://github.com/hasaanamerravid-source/zaban-language/releases/latest/download/zaban-language-1.1.0.vsix">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            VS Code extension
-          </a>
-          <a class="btn btn-ghost" href="#translate">Try the translator →</a>
-        </div>
-        <div class="hero-meta reveal">
-          <span>145 tests passing</span><span class="d"></span>
-          <span>13 examples</span><span class="d"></span>
-          <span>zero dependencies</span><span class="d"></span>
-          <span>Python 3.10+</span><span class="d"></span>
-          <span>MIT license</span>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="rule"></span>اُردو پروگرامنگ زبان &nbsp;·&nbsp; URDU-FIRST, IN THREE SCRIPTS</p>
+          <h1 class="wordmark">
+            <span class="wm-ur" lang="ur" dir="rtl">زبان</span>
+            <span class="wm-la">Zabān</span>
+          </h1>
+          <p class="lede">A complete little programming language you can write in
+            <strong>Urdu</strong> — <code>اگر</code>, <code>کہو</code>, <code>فنکشن</code> —
+            or in Roman Urdu and English. It ships with a code translator, an editor
+            language-server, and a standard library. <em>یہ اردو میں چلتی ہے۔</em></p>
+          <div class="hero-actions">
+            <a class="btn btn-clay" href="https://github.com/hasaanamerravid-source/zaban-language" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              View on GitHub
+            </a>
+            <a class="btn btn-ink" href="#translate">Try the translator</a>
+            <a class="btn btn-text" href="https://github.com/hasaanamerravid-source/zaban-language/releases/latest/download/zaban-language-1.1.0.vsix">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              VS Code extension
+            </a>
+          </div>
+          <ul class="facts">
+            <li><span class="f-k">VERSION</span> v1.1.0</li>
+            <li><span class="f-k">TESTS</span> 145 passing</li>
+            <li><span class="f-k">EXAMPLES</span> 13</li>
+            <li><span class="f-k">RUNTIME</span> Python 3.10+ · 0 deps</li>
+            <li><span class="f-k">LICENSE</span> MIT</li>
+          </ul>
         </div>
 
-        <figure class="hero-figure reveal">
-          <span class="frame-lines" aria-hidden="true"></span>
-          <img src="assets/preview.png" width="1280" height="640" alt="Zabān language preview: Urdu wordmark and a code sample in a warm paper-and-ink style" />
-          <figcaption class="cap">اردو، رومن اردو اور انگریزی — تینوں ایک ہی زبان۔ · Urdu, Roman Urdu and English are all the same language.</figcaption>
-        </figure>
+        <aside class="hero-term reveal-term" aria-label="Hello world example">
+          <div class="term">
+            <div class="term-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="term-file">hello.zb</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+<pre><code data-zaban>کہو "ہیلو، دنیا!"
+رکھو نام = "علی"
+کہو "خوش آمدید", نام</code></pre>
+            <div class="term-out"><span class="term-prompt">→</span> ہیلو، دنیا!<br/>خوش آمدید علی</div>
+          </div>
+          <p class="term-cap">Runs in the terminal, the REPL, or the translator below.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- ============================== CODE VARIANTS ============================== -->
-    <section class="showcase tight" id="showcase">
+    <!-- ===================== 01 SPECIMEN ===================== -->
+    <section class="specimen" id="code">
       <div class="wrap">
-        <div class="section-head center reveal">
-          <p class="eyebrow">
-            <svg class="rosette" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
-            ONE LANGUAGE, THREE SCRIPTS
-          </p>
-          <h2>Write it the way you think</h2>
-          <p class="lede">Every keyword has an Urdu, Roman-Urdu and English spelling. Mix them freely — the interpreter understands all three.</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-num" lang="ur" aria-hidden="true">۰۱</span>
+          <div class="sec-titles">
+            <p class="sec-kicker">THE LANGUAGE · نمونہ</p>
+            <h2>One program, read like a page.</h2>
+          </div>
+          <p class="sec-aside">The same program in all three scripts — every variant is tested and runs.</p>
+        </header>
 
-        <div class="code-shell reveal">
-          <div class="tabs-row">
-            <div class="tabs" role="tablist" aria-label="Code language variants">
-              <button class="code-tab active" role="tab" aria-selected="true" data-variant="ur">اردو · Urdu</button>
-              <button class="code-tab" role="tab" aria-selected="false" data-variant="roman">Roman Urdu</button>
+        <div class="spec-grid">
+          <div class="spec-code">
+            <div class="tabs" role="tablist" aria-label="Code script">
+              <button class="code-tab active" role="tab" aria-selected="true" data-variant="ur">اردو</button>
+              <button class="code-tab" role="tab" aria-selected="false" data-variant="roman">Roman</button>
               <button class="code-tab" role="tab" aria-selected="false" data-variant="en">English</button>
             </div>
-          </div>
-
-          <div class="code-card">
-            <div class="bar">
-              <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
-              <span class="file">greet.zb</span>
-            </div>
-
-            <div class="code-panel active" data-panel="ur" role="tabpanel">
-<pre><code data-zaban>فنکشن greet(name) {
-    کہو "Hello,"، name
-}
-
-رکھو total = ۰
-ہر i میں ۱..۵ {
-    total += i
-}
-کہو greet("Ali")، total</code></pre>
-            </div>
-
-            <div class="code-panel" data-panel="roman" role="tabpanel">
-<pre><code data-zaban>fn greet(name) {
-    kaho "Hello,", name
-}
-
-rakho total = 0
-har i mein 1..5 {
-    total += i
-}
-kaho greet("Ali"), total</code></pre>
-            </div>
-
-            <div class="code-panel" data-panel="en" role="tabpanel">
-<pre><code data-zaban>function greet(name) {
-    print "Hello,", name
-}
-
-let total = 0
-for i in 1..5 {
-    total += i
-}
-print greet("Ali"), total</code></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== TRANSLATOR ============================== -->
-    <section class="translator" id="translate">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">
-            <svg class="rosette" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h11M11 4l3 3-3 3M20 17H9M13 14l-3 3 3 3"/></svg>
-            CODE TRANSLATOR · مترجم
-          </p>
-          <h2>Translate code in your browser</h2>
-          <p class="lede">Paste English or Roman-Urdu code and get Urdu — or flip it the other way. Strings, comments and your own variable names are never renamed. This is the same engine as the <code style="font-size:.85em">ترجمہ()</code> built-in and the <code style="font-size:.85em">zaban translate</code> command.</p>
-        </div>
-
-        <div class="tr-grid reveal">
-          <div class="tr-pane">
-            <label for="tr-input">Input code
-              <span style="text-transform:none;letter-spacing:0;color:var(--faint)">English / Roman / Urdu</span>
-            </label>
-            <textarea id="tr-input" class="tr-input" spellcheck="false" autocomplete="off" dir="ltr"></textarea>
-            <div class="chips">
-              <button class="chip" data-sample="en">English sample</button>
-              <button class="chip" data-sample="roman">Roman sample</button>
-              <button class="chip" data-sample="ur">اردو نمونہ</button>
-            </div>
-          </div>
-
-          <div class="tr-pane">
-            <label for="tr-output">Translation <span style="text-transform:none;letter-spacing:0;color:var(--faint)">read-only</span></label>
-            <pre id="tr-output" class="tr-output" dir="auto"></pre>
-            <div class="tr-controls">
-              <select id="tr-direction" aria-label="Translation direction">
-                <option value="auto">Auto · خودکار</option>
-                <option value="ur">→ اردو (Urdu)</option>
-                <option value="en">→ English</option>
-                <option value="roman">→ Roman Urdu</option>
-              </select>
-              <span class="spacer"></span>
-              <button id="tr-run" class="btn btn-primary" type="button">Translate · ترجمہ</button>
-            </div>
-            <p class="tr-note" id="tr-auto-note" aria-live="polite"></p>
-          </div>
-        </div>
-        <p class="tr-hint reveal">Prefer the terminal? <code>python3 -m zaban translate --to ur file.zb</code> &nbsp;·&nbsp; inside Zabān: <code>ترجمہ("print 1", "ur")</code></p>
-      </div>
-    </section>
-
-    <!-- ============================== FEATURES ============================== -->
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <p class="eyebrow">
-            <svg class="rosette" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
-            WHAT'S INSIDE
-          </p>
-          <h2>A tiny language with real depth</h2>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature reveal">
-            <span class="num">01</span>
-            <div class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l-3 4 3 4M19 8l3 4-3 4M14 4l-4 16"/></svg></div>
-            <h3>Urdu-first syntax</h3>
-            <p>Urdu keywords, Urdu variable names, Urdu numerals <span class="ur">۰۱۲۳</span> and punctuation <span class="ur">، ؛ ۔</span> — plus Roman-Urdu and English aliases. Keyboard variants of ہ/ه and ی/ي fold automatically.</p>
-          </article>
-
-          <article class="feature reveal">
-            <span class="num">02</span>
-            <div class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4"/></svg></div>
-            <h3>Code translator</h3>
-            <p>Convert whole programs between Urdu, English and Roman Urdu. Available as the <span class="ur">ترجمہ()</span> function, the <code>zaban translate</code> command, and the box above — with an auto-detect mode.</p>
-          </article>
-
-          <article class="feature reveal">
-            <span class="num">03</span>
-            <div class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>LSP &amp; every editor</h3>
-            <p>A dependency-free language server gives live diagnostics, completion, hover docs and outline. A packaged VS Code extension plus Vim/Neovim, Emacs, Sublime, JetBrains, Helix and TextMate support.</p>
-          </article>
-
-          <article class="feature reveal">
-            <span class="num">04</span>
-            <div class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg></div>
-            <h3>Real language core</h3>
-            <p>Functions, closures, recursion, lists, dictionaries, string interpolation, <code>try/catch/finally</code>, throw, and an <code>import … as</code> module system with caching and lexical scoping.</p>
-          </article>
-
-          <article class="feature reveal">
-            <span class="num">05</span>
-            <div class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-            <h3>Friendly bilingual errors</h3>
-            <p>Every diagnostic carries an Urdu message, an English explanation and an exact line <em>and column</em> — so learners always know what went wrong and where.</p>
-          </article>
-
-          <article class="feature reveal">
-            <span class="num">06</span>
-            <div class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-            <h3>Tested &amp; free</h3>
-            <p>145 automated tests and a GitHub Actions matrix on Python 3.10–3.13. The interpreter uses only the standard library, and the whole project is MIT-licensed.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== EDITORS ============================== -->
-    <section id="editors" style="padding-top:0">
-      <div class="wrap">
-        <div class="editors-panel reveal">
-          <div>
-            <p class="eyebrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-              EDITOR SUPPORT
-            </p>
-            <h3>Every editor, same calm feel</h3>
-            <p>Highlighting and snippets ship for the big editors; the LSP adds intelligence anywhere. The VS Code extension bundles the language server, so it works without a pip install.</p>
-            <div class="editor-chips">
-              <span class="editor-chip"><span class="e-dot"></span>VS Code</span>
-              <span class="editor-chip"><span class="e-dot"></span>Cursor</span>
-              <span class="editor-chip"><span class="e-dot"></span>VSCodium</span>
-              <span class="editor-chip"><span class="e-dot"></span>Neovim</span>
-              <span class="editor-chip"><span class="e-dot"></span>Vim</span>
-              <span class="editor-chip"><span class="e-dot"></span>Emacs</span>
-              <span class="editor-chip"><span class="e-dot"></span>Sublime</span>
-              <span class="editor-chip"><span class="e-dot"></span>JetBrains</span>
-              <span class="editor-chip"><span class="e-dot"></span>Helix</span>
-              <span class="editor-chip"><span class="e-dot"></span>TextMate</span>
-            </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap">
-              <a class="btn btn-primary" href="https://github.com/hasaanamerravid-source/zaban-language/releases/latest/download/zaban-language-1.1.0.vsix">Download .vsix</a>
-              <a class="btn btn-outline" href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/editors#readme" rel="noopener">Editor setup guide</a>
-            </div>
-          </div>
-
-          <div>
-            <div class="terminal">
-              <div class="t-bar">
-                <span class="t-title">install editor support</span>
+            <div class="code-card">
+              <div class="code-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="code-file">report.zb</span>
                 <button class="copy-btn" type="button">Copy</button>
               </div>
-<pre><code><span class="prompt">$</span> git clone https://github.com/hasaanamerravid-source/zaban-language
-<span class="prompt">$</span> cd zaban-language
-<span class="prompt">$</span> bash editors/install.sh
 
-<span class="c-com"># optional: put zaban + zaban-lsp on PATH</span>
-<span class="prompt">$</span> python3 -m pip install -e .</code></pre>
+              <div class="code-panel active" data-panel="ur" role="tabpanel">
+<pre><code data-zaban># طالب علم کا رپورٹ کارڈ
+رکھو طالب = {نام: "علی", نمبر: [82, 91, 76]}
+
+فنکشن اوسط(نمبر) {
+    رکھو کل = 0
+    ہر n میں نمبر { کل += n }
+    واپس کل / لمبائی(نمبر)
+}
+
+رکھو اوسط_نمبر = اوسط(طالب.نمبر)
+اگر اوسط_نمبر &gt;= 80 {
+    کہو طالب.نام, "کی کارکردگی شاندار ہے — اوسط", گول(اوسط_نمبر, 1)
+} ورنہ {
+    کہو طالب.نام, "کی اوسط", گول(اوسط_نمبر, 1), "ہے"
+}</code></pre>
+              </div>
+
+              <div class="code-panel" data-panel="roman" role="tabpanel">
+<pre><code data-zaban># student report card
+rakho طالب = {نام: "علی", نمبر: [82, 91, 76]}
+
+fn اوسط(نمبر) {
+    rakho کل = 0
+    har n mein نمبر { کل += n }
+    wapis کل / lambai(نمبر)
+}
+
+rakho اوسط_نمبر = اوسط(طالب.نمبر)
+agar اوسط_نمبر &gt;= 80 {
+    kaho طالب.نام, "کی کارکردگی شاندار ہے — اوسط", gol(اوسط_نمبر, 1)
+} warna {
+    kaho طالب.نام, "کی اوسط", gol(اوسط_نمبر, 1), "ہے"
+}</code></pre>
+              </div>
+
+              <div class="code-panel" data-panel="en" role="tabpanel">
+<pre><code data-zaban># student report card
+let طالب = {نام: "علی", نمبر: [82, 91, 76]}
+
+function اوسط(نمبر) {
+    let کل = 0
+    for n in نمبر { کل += n }
+    return کل / len(نمبر)
+}
+
+let اوسط_نمبر = اوسط(طالب.نمبر)
+if اوسط_نمبر &gt;= 80 {
+    print طالب.نام, "کی کارکردگی شاندار ہے — اوسط", round(اوسط_نمبر, 1)
+} else {
+    print طالب.نام, "کی اوسط", round(اوسط_نمبر, 1), "ہے"
+}</code></pre>
+              </div>
             </div>
-            <p style="font-size:14px;color:var(--faint);margin:14px 4px 0">The installer links the extension into VS Code-family editors and copies Vim/Neovim syntax files.</p>
           </div>
+
+          <ol class="notes">
+            <li>
+              <span class="note-ref">02</span>
+              <h3>Data in Urdu</h3>
+              <p><code>{نام: "علی", نمبر: [...]}</code> is a dictionary; Urdu keys, strings and numerals are all first-class.</p>
+            </li>
+            <li>
+              <span class="note-ref">04–08</span>
+              <h3>Functions &amp; scope</h3>
+              <p><code>فنکشن</code> / <code>واپس</code> define and return. Parameters and locals are lexically scoped; closures work too.</p>
+            </li>
+            <li>
+              <span class="note-ref">06</span>
+              <h3>Loops that read like Urdu</h3>
+              <p><code>ہر n میں نمبر</code> iterates a list; <code>کل += n</code> is ordinary compound assignment.</p>
+            </li>
+            <li>
+              <span class="note-ref">10</span>
+              <h3>Dot access &amp; built-ins</h3>
+              <p><code>طالب.نمبر</code> reads a field; <code>لمبائی</code> is the length built-in (aliased <code>len</code>).</p>
+            </li>
+            <li>
+              <span class="note-ref">11–15</span>
+              <h3>Branches &amp; formatting</h3>
+              <p><code>اگر / ورنہ</code> branch, and <code>گول(x, 1)</code> rounds. The program prints <code>علی … اوسط 83</code>.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ============================== QUICK START ============================== -->
-    <section class="tight" id="quickstart">
+    <!-- ===================== 02 TRANSLATOR ===================== -->
+    <section class="bench" id="translate">
       <div class="wrap">
-        <div class="section-head center reveal">
-          <p class="eyebrow">QUICK START · شروع کریں</p>
-          <h2>Running in under a minute</h2>
+        <header class="sec-head sec-head--light">
+          <span class="sec-num sec-num--light" lang="ur" aria-hidden="true">۰۲</span>
+          <div class="sec-titles">
+            <p class="sec-kicker sec-kicker--light">THE TRANSLATOR · مترجم</p>
+            <h2>Translate code without leaving the page.</h2>
+          </div>
+          <p class="sec-aside sec-aside--light">The same engine as the <code>ترجمہ()</code> built-in and the <code>zaban translate</code> command.</p>
+        </header>
+
+        <div class="bench-grid">
+          <div class="bench-pane">
+            <div class="bench-bar">
+              <span class="bench-label">YOUR CODE</span>
+              <span class="chips">
+                <button class="chip" type="button" data-sample="en">English</button>
+                <button class="chip" type="button" data-sample="roman">Roman</button>
+                <button class="chip" type="button" data-sample="ur">اردو</button>
+              </span>
+            </div>
+            <textarea id="tr-input" class="tr-input" spellcheck="false" autocomplete="off" dir="ltr" aria-label="Code to translate"></textarea>
+          </div>
+
+          <div class="bench-pane">
+            <div class="bench-bar">
+              <span class="bench-label">TRANSLATION</span>
+              <span class="bench-controls">
+                <select id="tr-direction" aria-label="Target language">
+                  <option value="auto">Auto · خودکار</option>
+                  <option value="ur">→ اردو</option>
+                  <option value="en">→ English</option>
+                  <option value="roman">→ Roman</option>
+                </select>
+                <button id="tr-run" class="btn btn-clay btn-sm" type="button">Translate</button>
+              </span>
+            </div>
+            <pre id="tr-output" class="tr-output" dir="ltr" aria-live="polite"></pre>
+            <p class="tr-note" id="tr-auto-note"></p>
+          </div>
         </div>
-        <div class="steps">
-          <div class="step reveal">
-            <span class="step-n">STEP 01</span>
-            <h3>Need Python 3.10+</h3>
-            <p>No packages to install for the interpreter — it is standard-library only.</p>
-            <div class="terminal"><pre><code><span class="prompt">$</span> python3 --version
-Python 3.13.5</code></pre></div>
-          </div>
-          <div class="step reveal">
-            <span class="step-n">STEP 02</span>
-            <h3>Run a program</h3>
-            <p>Run an example, a one-liner, or launch the interactive REPL.</p>
-            <div class="terminal"><pre><code><span class="prompt">$</span> python3 -m zaban examples/01_hello.zb
-<span class="prompt">$</span> python3 -m zaban -c 'کہو "ہیلو"'
-<span class="prompt">$</span> python3 -m zaban</code></pre></div>
-          </div>
-          <div class="step reveal">
-            <span class="step-n">STEP 03</span>
-            <h3>Translate &amp; edit</h3>
-            <p>Convert code to Urdu or English, then open the folder in your editor.</p>
-            <div class="terminal"><pre><code><span class="prompt">$</span> python3 -m zaban translate \
-    --to ur mycode.zb
-<span class="prompt">$</span> code .   <span class="c-com"># with the extension</span></code></pre></div>
-          </div>
-        </div>
+        <p class="bench-privacy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Runs entirely in your browser — your code never leaves this page. Strings, comments and your own variable names are preserved.
+        </p>
       </div>
     </section>
 
-    <!-- ============================== EXAMPLES ============================== -->
-    <section id="examples" style="padding-top:20px">
+    <!-- ===================== 03 EXAMPLES ===================== -->
+    <section class="examples" id="examples">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            13 PROGRAMS
-          </p>
-          <h2>Learn from the examples</h2>
-          <p class="lede">From “Hello” to an interactive quiz, a number game, modules and a translator demo — every example is tested automatically.</p>
-        </div>
+        <header class="sec-head">
+          <span class="sec-num" lang="ur" aria-hidden="true">۰۳</span>
+          <div class="sec-titles">
+            <p class="sec-kicker">EXAMPLES · مثالیں</p>
+            <h2>Thirteen small programs.</h2>
+          </div>
+          <a class="sec-link" href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/examples" rel="noopener">Open the folder on GitHub →</a>
+        </header>
 
-        <div class="ex-list reveal">
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/01_hello.zb"><span class="ex-no">01</span><span class="ex-body"><span class="ex-name">01_hello.zb</span><span class="ex-desc"> — first program &amp; Urdu punctuation</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/02_variables.zb"><span class="ex-no">02</span><span class="ex-body"><span class="ex-name">02_variables.zb</span><span class="ex-desc"> — variables, arithmetic, Urdu digits</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/03_control_flow.zb"><span class="ex-no">03</span><span class="ex-body"><span class="ex-name">03_control_flow.zb</span><span class="ex-desc"> — if/else, while, for, break/continue</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/04_functions.zb"><span class="ex-no">04</span><span class="ex-body"><span class="ex-name">04_functions.zb</span><span class="ex-desc"> — functions, recursion, closures</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/05_lists_strings.zb"><span class="ex-no">05</span><span class="ex-body"><span class="ex-name">05_lists_strings.zb</span><span class="ex-desc"> — lists, strings, methods, membership</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/06_fizzbuzz.zb"><span class="ex-no">06</span><span class="ex-body"><span class="ex-name">06_fizzbuzz.zb</span><span class="ex-desc"> — the classic FizzBuzz test</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/07_quiz.zb"><span class="ex-no">07</span><span class="ex-body"><span class="ex-name">07_quiz.zb</span><span class="ex-desc"> — interactive Urdu quiz with scoring</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/08_number_game.zb"><span class="ex-no">08</span><span class="ex-body"><span class="ex-name">08_number_game.zb</span><span class="ex-desc"> — random number guessing game</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/09_roman_urdu.zb"><span class="ex-no">09</span><span class="ex-body"><span class="ex-name">09_roman_urdu.zb</span><span class="ex-desc"> — full Roman-Urdu / English syntax</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/10_dictionaries.zb"><span class="ex-no">10</span><span class="ex-body"><span class="ex-name">10_dictionaries.zb</span><span class="ex-desc"> — key/value objects &amp; methods</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/11_error_handling.zb"><span class="ex-no">11</span><span class="ex-body"><span class="ex-name">11_error_handling.zb</span><span class="ex-desc"> — try / catch / finally / throw</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/12_modules.zb"><span class="ex-no">12</span><span class="ex-body"><span class="ex-name">12_modules.zb</span><span class="ex-desc"> — import … as, with riyazi.zb</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/13_translation.zb"><span class="ex-no">13</span><span class="ex-body"><span class="ex-name">13_translation.zb</span><span class="ex-desc"> — the in-language translator</span></span><span class="ex-arrow">→</span></a>
-          <a class="ex-row" href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/riyazi.zb"><span class="ex-no">mod</span><span class="ex-body"><span class="ex-name">riyazi.zb</span><span class="ex-desc"> — reusable math module for example 12</span></span><span class="ex-arrow">→</span></a>
-        </div>
+        <ol class="index-list">
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/01_hello.zb"><span class="ix-no">01</span><span class="ix-body"><span class="ix-name">hello</span><span class="ix-desc">First program &amp; Urdu punctuation</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/02_variables.zb"><span class="ix-no">02</span><span class="ix-body"><span class="ix-name">variables</span><span class="ix-desc">Numbers, arithmetic, Urdu digits &amp; types</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/03_control_flow.zb"><span class="ix-no">03</span><span class="ix-body"><span class="ix-name">control flow</span><span class="ix-desc">if / else, while, for, break &amp; continue</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/04_functions.zb"><span class="ix-no">04</span><span class="ix-body"><span class="ix-name">functions</span><span class="ix-desc">Parameters, recursion, closures</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/05_lists_strings.zb"><span class="ix-no">05</span><span class="ix-body"><span class="ix-name">lists &amp; strings</span><span class="ix-desc">Indexing, methods, membership</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/06_fizzbuzz.zb"><span class="ix-no">06</span><span class="ix-body"><span class="ix-name">fizzbuzz</span><span class="ix-desc">The classic language test</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/07_quiz.zb"><span class="ix-no">07</span><span class="ix-body"><span class="ix-name">quiz</span><span class="ix-desc">Interactive Urdu quiz with scoring</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/08_number_game.zb"><span class="ix-no">08</span><span class="ix-body"><span class="ix-name">number game</span><span class="ix-desc">Random guessing game with input</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/09_roman_urdu.zb"><span class="ix-no">09</span><span class="ix-body"><span class="ix-name">roman urdu</span><span class="ix-desc">The same language in ASCII keywords</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/10_dictionaries.zb"><span class="ix-no">10</span><span class="ix-body"><span class="ix-name">dictionaries</span><span class="ix-desc">Key/value objects &amp; methods</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/11_error_handling.zb"><span class="ix-no">11</span><span class="ix-body"><span class="ix-name">error handling</span><span class="ix-desc">try / catch / finally / throw</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/12_modules.zb"><span class="ix-no">12</span><span class="ix-body"><span class="ix-name">modules</span><span class="ix-desc">import … as, with the riyazi module</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/13_translation.zb"><span class="ix-no">13</span><span class="ix-body"><span class="ix-name">translation</span><span class="ix-desc">Using the in-language translator</span></span><span class="ix-arrow">↗</span></a></li>
+          <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/examples/riyazi.zb"><span class="ix-no">mod</span><span class="ix-body"><span class="ix-name">riyazi.zb</span><span class="ix-desc">A small reusable math module</span></span><span class="ix-arrow">↗</span></a></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============================== CTA ============================== -->
-    <section class="tight">
-      <div class="wrap">
-        <div class="cta-band reveal">
-          <svg class="rosette-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".5"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
-          <svg class="rosette-bg left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-          <span class="ur-cta" lang="ur">آج ہی زبان میں لکھیں</span>
-          <h2>Start writing in Urdu today</h2>
-          <p>Clone the repo, run an example in seconds, install the extension, and translate any snippet — all open source under MIT.</p>
-          <div class="actions">
-            <a class="btn btn-light" href="https://github.com/hasaanamerravid-source/zaban-language">Open the repository</a>
-            <a class="btn btn-primary" href="https://github.com/hasaanamerravid-source/zaban-language/releases/latest">Latest release · v1.1.0</a>
-            <a class="btn btn-ghost-light" href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/editors#readme">Editor setup</a>
+    <!-- ===================== 04 GET ===================== -->
+    <section class="get" id="get">
+      <div class="wrap get-grid">
+        <div class="get-copy">
+          <span class="sec-num" lang="ur" aria-hidden="true">۰۴</span>
+          <p class="sec-kicker">GET ZABĀN · حاصل کریں</p>
+          <h2>Clone it. Run it. Install the editor.</h2>
+          <p class="get-lede">Python 3.10 or newer, standard library only. The language server and translator are included — nothing to compile.</p>
+          <div class="get-actions">
+            <a class="btn btn-clay" href="https://github.com/hasaanamerravid-source/zaban-language/releases/latest/download/zaban-language-1.1.0.vsix">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              VS Code extension (.vsix)
+            </a>
+            <a class="btn btn-outline" href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/editors#readme" rel="noopener">Editor setup guide</a>
           </div>
+          <ul class="editor-list" aria-label="Supported editors">
+            <li>VS Code</li><li>Cursor</li><li>VSCodium</li><li>Neovim</li><li>Vim</li>
+            <li>Emacs</li><li>Sublime</li><li>JetBrains</li><li>Helix</li><li>TextMate</li>
+          </ul>
+        </div>
+
+        <div class="terminal get-term">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-file">terminal</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+<pre><code><span class="c-com"># 1 · clone</span>
+<span class="c-p">$</span> git clone https://github.com/hasaanamerravid-source/zaban-language
+<span class="c-p">$</span> cd zaban-language
+
+<span class="c-com"># 2 · run a program or the REPL</span>
+<span class="c-p">$</span> python3 -m zaban examples/01_hello.zb
+<span class="c-p">$</span> python3 -m zaban
+
+<span class="c-com"># 3 · editor support (optional)</span>
+<span class="c-p">$</span> bash editors/install.sh
+
+<span class="c-com"># translate code to Urdu / English / Roman</span>
+<span class="c-p">$</span> python3 -m zaban translate --to ur mycode.zb</code></pre>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============================== FOOTER ============================== -->
+  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <div class="f-brand">
-            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="#c06a45"/><circle cx="12" cy="12" r="2.1" fill="#f4eee1"/></svg>
-            <span class="b-ur" lang="ur">زبان</span>
-            <span class="b-la">Zabān</span>
-          </div>
-          <p class="f-about">A programming language that works in Urdu — and Roman Urdu, and English. Built as a love letter to Urdu-speaking learners and tinkerers.</p>
-        </div>
-        <div>
-          <h4>Project</h4>
-          <ul>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language">GitHub</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/releases">Releases</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/examples">Examples</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/actions">CI / Tests</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Learn</h4>
-          <ul>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language#readme">README guide</a></li>
-            <li><a href="#translate">Code translator</a></li>
-            <li><a href="#examples">Example programs</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/editors#readme">Editor setup</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Language</h4>
-          <ul>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/zaban/cli.py">CLI &amp; REPL</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/zaban/lsp.py">Language server</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/zaban/translator.py">Translator engine</a></li>
-            <li><a href="https://github.com/hasaanamerravid-source/zaban-language/blob/main/pyproject.toml">pyproject.toml</a></li>
-          </ul>
-        </div>
+    <div class="wrap foot-row">
+      <div class="foot-brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="#c06a45"/><circle cx="12" cy="12" r="2" fill="#f4eee1"/></svg>
+        <span lang="ur" class="foot-ur">زبان</span>
+        <span class="foot-la">Zabān</span>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Zabān contributors · MIT License</span>
-        <span class="ur" lang="ur">اردو میں بنایا گیا — built with care</span>
-      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://github.com/hasaanamerravid-source/zaban-language">GitHub</a>
+        <a href="https://github.com/hasaanamerravid-source/zaban-language/releases">Releases</a>
+        <a href="#examples">Examples</a>
+        <a href="#translate">Translator</a>
+        <a href="https://github.com/hasaanamerravid-source/zaban-language/tree/main/editors#readme">Editors</a>
+      </nav>
+      <p class="foot-meta">© <span data-year>2026</span> Zabān contributors · MIT · <span lang="ur">اردو میں بنایا گیا</span></p>
     </div>
   </footer>
 
