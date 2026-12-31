@@ -19,3 +19,5 @@ env/
 .vscode/*
 !.vscode/extensions.json
 *.swp
+editors/vscode/bundled/
+*.vsix

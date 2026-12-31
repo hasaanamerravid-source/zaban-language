@@ -2,6 +2,11 @@
 
 ### ایک پروگرامنگ زبان جو اردو میں چلتی ہے — a programming language that runs in Urdu.
 
+[![Zabān preview](docs/assets/preview.png)](docs/index.html)
+
+🌐 **Website:** https://hasaanamerravid-source.github.io/zaban-language/ &nbsp;·&nbsp;
+📦 **Latest release:** [v1.1.0 + VS Code `.vsix`](https://github.com/hasaanamerravid-source/zaban-language/releases/latest)
+
 **زبان (Zabān)** is a small but *real* programming language with a full
 implementation — lexer, parser, tree-walking interpreter, REPL, standard
 library, examples and a test suite. You can write it in **Urdu script**
@@ -10,25 +15,25 @@ library, examples and a test suite. You can write it in **Urdu script**
 (`۰۱۲۳`) and Urdu punctuation (`، ؛ ۔`) all work.
 
 ```
-فنکشن جمع(a, b) {
-    واپس a + b
+⁦فنکشن⁩ ⁦جمع⁩(a, b) {
+    ⁦واپس⁩ a + b
 }
 
-رکھو نام = "علی"
-کہو "ہیلو،", نام, "! 3 + 4 =", جمع(3, 4)
+⁦رکھو⁩ ⁦نام⁩ = "علی"
+⁦کہو⁩ "ہیلو،", ⁦نام⁩, "! 3 + 4 =", ⁦جمع⁩(3, 4)
 
-ہر i میں 1..5 {
-    کہو i, "کا مربع", i * i
+⁦ہر⁩ i ⁦میں⁩ 1..5 {
+    ⁦کہو⁩ i, "کا مربع", i * i
 }
 ```
 
 ```
-ہیلو، علی ! 3 + 4 = 7
-1 کا مربع 1
-2 کا مربع 4
-3 کا مربع 9
-4 کا مربع 16
-5 کا مربع 25
+⁦ہیلو⁩، ⁦علی⁩ ! 3 + 4 = 7
+1 ⁦کا⁩ ⁦مربع⁩ 1
+2 ⁦کا⁩ ⁦مربع⁩ 4
+3 ⁦کا⁩ ⁦مربع⁩ 9
+4 ⁦کا⁩ ⁦مربع⁩ 16
+5 ⁦کا⁩ ⁦مربع⁩ 25
 ```
 
 ---
@@ -136,7 +141,7 @@ python3 -m pip install -e .
 # install editor support (VS Code family + Vim/Neovim)
 bash editors/install.sh
 
-# run the test suite (143 tests)
+# run the test suite (145 tests)
 python3 -m unittest discover -s tests -v
 ```
 
@@ -152,8 +157,8 @@ python3 -m unittest discover -s tests -v
 
 ```
 # یہ تبصرہ ہے / this is a comment
-رکھو نام = "دنیا"
-کہو "ہیلو،", نام, "!"
+⁦رکھو⁩ ⁦نام⁩ = "دنیا"
+⁦کہو⁩ "ہیلو،", ⁦نام⁩, "!"
 ```
 
 چلائیں:
@@ -163,7 +168,7 @@ python3 -m zaban hello.zb
 ```
 
 ```
-ہیلو، دنیا !
+⁦ہیلو⁩، ⁦دنیا⁩ !
 ```
 
 نیا سطر بیان ختم کرتی ہے؛ متبادل کے طور پر `;`، `؛` یا `۔` استعمال کر سکتے
@@ -176,25 +181,25 @@ python3 -m zaban hello.zb
 ### متغیرات اور حساب / Variables & arithmetic
 
 ```
-رکھو عمر = 25
-رکھو اگلا = عمر + 1
-عمر += 1
-کہو "عمر", عمر, "اور اگلا سال", اگلا
+⁦رکھو⁩ ⁦عمر⁩ = 25
+⁦رکھو⁩ ⁦اگلا⁩ = ⁦عمر⁩ + 1
+⁦عمر⁩ += 1
+⁦کہو⁩ "عمر", ⁦عمر⁩, "اور اگلا سال", ⁦اگلا⁩
 
-کہو 7 / 2        # 3.5
-کہو 17 % 5       # 2
-کہو ۱۰ + ۵       # 15  (Urdu digits)
+⁦کہو⁩ 7 / 2        # 3.5
+⁦کہو⁩ 17 % 5       # 2
+⁦کہو⁩ ۱۰ + ۵       # 15  (Urdu digits)
 ```
 
 ### شرائط / Conditions
 
 ```
-اگر عمر >= 18 {
-    کہو "آپ بالغ ہیں"
-} ورنہ اگر عمر >= 13 {
-    کہو "نوعمر"
-} ورنہ {
-    کہو "بچے"
+⁦اگر⁩ ⁦عمر⁩ >= 18 {
+    ⁦کہو⁩ "آپ بالغ ہیں"
+} ⁦ورنہ⁩ ⁦اگر⁩ ⁦عمر⁩ >= 13 {
+    ⁦کہو⁩ "نوعمر"
+} ⁦ورنہ⁩ {
+    ⁦کہو⁩ "بچے"
 }
 ```
 
@@ -204,94 +209,94 @@ python3 -m zaban hello.zb
 
 ```
 # while
-رکھو گنتی = 3
-جب گنتی > 0 {
-    کہو گنتی
-    گنتی -= 1
+⁦رکھو⁩ ⁦گنتی⁩ = 3
+⁦جب⁩ ⁦گنتی⁩ > 0 {
+    ⁦کہو⁩ ⁦گنتی⁩
+    ⁦گنتی⁩ -= 1
 }
 
 # for-each over a list
-ہر پھل میں ["سیب", "کیلا", "آم"] {
-    کہو پھل
+⁦ہر⁩ ⁦پھل⁩ ⁦میں⁩ ["سیب", "کیلا", "آم"] {
+    ⁦کہو⁩ ⁦پھل⁩
 }
 
 # inclusive range 1..5
-ہر i میں 1..5 {
-    اگر i == 3 { چھوڑو }   # continue
-    اگر i == 5 { توڑو }    # break
-    کہو i
+⁦ہر⁩ i ⁦میں⁩ 1..5 {
+    ⁦اگر⁩ i == 3 { ⁦چھوڑو⁩ }   # continue
+    ⁦اگر⁩ i == 5 { ⁦توڑو⁩ }    # break
+    ⁦کہو⁩ i
 }
 ```
 
 ### فنکشنز / Functions
 
 ```
-فنکشن فیکٹوریل(n) {
-    اگر n <= 1 { واپس 1 }
-    واپس n * فیکٹوریل(n - 1)
+⁦فنکشن⁩ ⁦فیکٹوریل⁩(n) {
+    ⁦اگر⁩ n <= 1 { ⁦واپس⁩ 1 }
+    ⁦واپس⁩ n * ⁦فیکٹوریل⁩(n - 1)
 }
-کہو فیکٹوریل(5)     # 120
+⁦کہو⁩ ⁦فیکٹوریل⁩(5)     # 120
 ```
 
 Functions close over their defining scope, so counters and private state work:
 
 ```
-فنکشن کاؤنٹر_بناؤ() {
-    رکھو x = 0
-    فنکشن اضافہ() { x += 1; واپس x }
-    واپس اضافہ
+⁦فنکشن⁩ ⁦کاؤنٹر_بناؤ⁩() {
+    ⁦رکھو⁩ x = 0
+    ⁦فنکشن⁩ ⁦اضافہ⁩() { x += 1; ⁦واپس⁩ x }
+    ⁦واپس⁩ ⁦اضافہ⁩
 }
-رکھو c = کاؤنٹر_بناؤ()
-کہو c()    # 1
-کہو c()    # 2
+⁦رکھو⁩ c = ⁦کاؤنٹر_بناؤ⁩()
+⁦کہو⁩ c()    # 1
+⁦کہو⁩ c()    # 2
 ```
 
 ### فہرستیں اور متن / Lists & strings
 
 ```
-رکھو ل = [10, 20, 30]
-ل[1] = 25
-شامل(ل, 40)
-کہو ل                 # [10, 25, 30, 40]
-کہو ل[-1]             # 40
-کہو لمبائی(ل)         # 4
+⁦رکھو⁩ ⁦ل⁩ = [10, 20, 30]
+⁦ل⁩[1] = 25
+⁦شامل⁩(⁦ل⁩, 40)
+⁦کہو⁩ ⁦ل⁩                 # [10, 25, 30, 40]
+⁦کہو⁩ ⁦ل⁩[-1]             # 40
+⁦کہو⁩ ⁦لمبائی⁩(⁦ل⁩)         # 4
 
-رکھو نام = "  اردو  "
-کہو نام.ٹرم().اوپری()
-کہو "a,b,c".ٹکڑے(",")
-کہو "زبان" میں "اردو زبان"   # سچ
+⁦رکھو⁩ ⁦نام⁩ = "  اردو  "
+⁦کہو⁩ ⁦نام⁩.⁦ٹرم⁩().⁦اوپری⁩()
+⁦کہو⁩ "a,b,c".⁦ٹکڑے⁩(",")
+⁦کہو⁩ "زبان" ⁦میں⁩ "اردو زبان"   # سچ
 ```
 
 ### ان پٹ / Input
 
 ```
-رکھو نام = پوچھو("آپ کا نام؟ ")
-کہو "خوش آمدید", نام
-رکھو عمر = عدد(پوچھو("عمر؟ "))
-کہو "اگلے سال", عمر + 1
+⁦رکھو⁩ ⁦نام⁩ = ⁦پوچھو⁩("آپ کا نام؟ ")
+⁦کہو⁩ "خوش آمدید", ⁦نام⁩
+⁦رکھو⁩ ⁦عمر⁩ = ⁦عدد⁩(⁦پوچھو⁩("عمر؟ "))
+⁦کہو⁩ "اگلے سال", ⁦عمر⁩ + 1
 ```
 
 اسکرپٹ کے بعد آنے والے arguments `دلائل` (یا `args`) فہرست میں دستیاب ہیں:
 
 ```bash
-python3 -m zaban script.zb علی 20
+python3 -m zaban script.zb ⁦علی⁩ 20
 ```
 
 ### ڈکشنری / Dictionaries (objects)
 
 ```
-رکھو شخص = {نام: "علی", عمر: 20}
-کہو شخص.نام                 # علی  (dot access)
-کہو شخص["عمر"]              # 20   (bracket access)
+⁦رکھو⁩ ⁦شخص⁩ = {⁦نام⁩: "علی", ⁦عمر⁩: 20}
+⁦کہو⁩ ⁦شخص⁩.⁦نام⁩                 # علی  (dot access)
+⁦کہو⁩ ⁦شخص⁩["عمر"]              # 20   (bracket access)
 
-شخص.عمر = 21                # update
-شخص["شہر"] = "لاہور"        # add new key
+⁦شخص⁩.⁦عمر⁩ = 21                # update
+⁦شخص⁩["شہر"] = "لاہور"        # add new key
 
-کہو چابیاں(شخص)             # [نام, عمر, شہر]
-کہو اقدار(شخص)              # [علی, 21, لاہور]
-کہو "شہر" میں شخص           # سچ (membership)
+⁦کہو⁩ ⁦چابیاں⁩(⁦شخص⁩)             # [نام, عمر, شہر]
+⁦کہو⁩ ⁦اقدار⁩(⁦شخص⁩)              # [علی, 21, لاہور]
+⁦کہو⁩ "شہر" ⁦میں⁩ ⁦شخص⁩           # سچ (membership)
 
-ہر کلید میں شخص { کہو کلید }   # iterate over keys
+⁦ہر⁩ ⁦کلید⁩ ⁦میں⁩ ⁦شخص⁩ { ⁦کہو⁩ ⁦کلید⁩ }   # iterate over keys
 ```
 
 Keys are keyboard-folded just like identifiers, so `شخص.نام` and
@@ -301,16 +306,16 @@ and `.چابیاں()/.اقدار()/.جوڑے()` methods also work.
 ### غلطیوں کا انتظام / Error handling
 
 ```
-کوشش {
-    کہو 10 / 0
-} پکڑو غلطی {
-    کہو "مسئلہ:", غلطی.پیغام     # error message
-} آخرکار {
-    کہو "یہ ہمیشہ چلتا ہے"
+⁦کوشش⁩ {
+    ⁦کہو⁩ 10 / 0
+} ⁦پکڑو⁩ ⁦غلطی⁩ {
+    ⁦کہو⁩ "مسئلہ:", ⁦غلطی⁩.⁦پیغام⁩     # error message
+} ⁦آخرکار⁩ {
+    ⁦کہو⁩ "یہ ہمیشہ چلتا ہے"
 }
 
 # own errors:
-پھینکو("غلط پیغام")
+⁦پھینکو⁩("غلط پیغام")
 ```
 
 The caught value is a dictionary with `پیغام`, `قسم`, `سطر` (and `انگریزی`
@@ -319,11 +324,11 @@ for built-in errors). `آخرکار` runs even when `واپس` leaves a function
 ### ماڈیولز / Modules
 
 ```
-درآمد "ریاضی.zb" بطور ریاضی
-کہو ریاضی.جمع(2, 3)
+⁦درآمد⁩ "ریاضی.zb" ⁦بطور⁩ ⁦ریاضی⁩
+⁦کہو⁩ ⁦ریاضی⁩.⁦جمع⁩(2, 3)
 
-درآمد "ریاضی.zb"        # star import: names become direct
-کہو جمع(2, 3)
+⁦درآمد⁩ "ریاضی.zb"        # star import: names become direct
+⁦کہو⁩ ⁦جمع⁩(2, 3)
 ```
 
 Paths are relative to the importing file; modules are cached and get their
@@ -334,9 +339,9 @@ own scope. The file extension `.zb` may be omitted.
 Only `f"..."` / `ق"..."` interpolate `{expr}`; ordinary strings stay literal.
 
 ```
-رکھو نام = "سارا"
-کہو f"ہیلو {نام}!"          # ہیلو سارا!
-کہو f"جواب {2 + 3 * 4}"     # جواب 14
+⁦رکھو⁩ ⁦نام⁩ = "سارا"
+⁦کہو⁩ f"ہیلو {نام}!"          # ہیلو سارا!
+⁦کہو⁩ f"جواب {2 + 3 * 4}"     # جواب 14
 ```
 
 ---
@@ -350,9 +355,9 @@ inside strings or comments.
 **Inside the language:**
 
 ```
-رکھو اردو = ترجمہ('print 2 + 3', "ur")     # کہو ۲ + ۳
-کہو ترجمہ('کہو "ہیلو"', "en")              # print "ہیلو"
-کہو ترجمہ("کہو سچ")                         # auto: Urdu -> print true
+⁦رکھو⁩ ⁦اردو⁩ = ⁦ترجمہ⁩('print 2 + 3', "ur")     # کہو ۲ + ۳
+⁦کہو⁩ ⁦ترجمہ⁩('کہو "ہیلو"', "en")              # print "ہیلو"
+⁦کہو⁩ ⁦ترجمہ⁩("کہو سچ")                         # auto: Urdu -> print true
 ```
 
 `ترجمہ(code, to)` where `to` is `"ur"`, `"en"`, `"roman"` or `"auto"`
@@ -475,20 +480,20 @@ identical output.
 ## طریقے / Methods
 
 ```
-رکھو ل = [3, 1, 2]
-ل.ترتیب()          # sort in place
-ل.الٹ()            # reverse in place
-ل.شامل(9)          # append
-ل.نکالو()          # pop
-ل.موجود(2)         # contains
+⁦رکھو⁩ ⁦ل⁩ = [3, 1, 2]
+⁦ل⁩.⁦ترتیب⁩()          # sort in place
+⁦ل⁩.⁦الٹ⁩()            # reverse in place
+⁦ل⁩.⁦شامل⁩(9)          # append
+⁦ل⁩.⁦نکالو⁩()          # pop
+⁦ل⁩.⁦موجود⁩(2)         # contains
 
-"اردو".لمبائی       # property -> 4
-"  hi ".ٹرم()       # strip
-"hi".اوپری()        # HI
-"a,b".ٹکڑے(",")     # split
-"abc".بدلو("b", "B")
-"hello".شروع("he")  # starts_with
-"hello".اختتام("lo")# ends_with
+"اردو".⁦لمبائی⁩       # property -> 4
+"  hi ".⁦ٹرم⁩()       # strip
+"hi".⁦اوپری⁩()        # HI
+"a,b".⁦ٹکڑے⁩(",")     # split
+"abc".⁦بدلو⁩("b", "B")
+"hello".⁦شروع⁩("he")  # starts_with
+"hello".⁦اختتام⁩("lo")# ends_with
 ```
 
 ---
@@ -499,13 +504,13 @@ identical output.
 
 ```
 $ python3 -m zaban
-زبان ❯ رکھو x = 10
-زبان ❯ کہو x * 2
+⁦زبان⁩ ❯ ⁦رکھو⁩ x = 10
+⁦زبان⁩ ❯ ⁦کہو⁩ x * 2
 20
-زبان ❯ اگر x > 5 {
-   …    کہو "بڑا"
+⁦زبان⁩ ❯ ⁦اگر⁩ x > 5 {
+   …    ⁦کہو⁩ "بڑا"
    … }
-بڑا
+⁦بڑا⁩
 ```
 
 REPL کمانڈز:
@@ -549,6 +554,12 @@ Keyword lists in all highlighters are generated from the live interpreter
 tables by [`editors/build_editors.py`](editors/build_editors.py), so they never
 drift from the language.
 
+**RTL display:** mixed Urdu/Latin code can reorder visually in LTR code
+views (GitHub, plain editors). The shipped `.zb` files and README code blocks
+wrap each Urdu word in invisible Unicode bidi isolates (`U+2066 … U+2069`)
+so they display in logical order; the lexer ignores those control characters.
+Run `python3 editors/bidi_wrap.py` to apply this to your own files.
+
 ---
 
 ## مثالیں / Examples
@@ -588,7 +599,7 @@ bash demo.sh
 
 ## ٹیسٹ / Tests
 
-`tests/` میں **143 ٹیسٹ** پانچ فائلوں میں ہیں:
+`tests/` میں **145 ٹیسٹ** پانچ فائلوں میں ہیں:
 
 * `test_language.py` — بنیادی زبان (لفظیات، نحو، تشریح، غلطیاں، مثالیں، CLI)
 * `test_advanced.py` — ڈکشنری، try/catch/finally، ماڈیولز، انٹرپولیشن
@@ -633,7 +644,7 @@ zaban-language/
 │   ├── build_editors.py   # regenerates highlighters from live keyword tables
 │   └── install.sh
 ├── examples/              # 13 numbered programs (.zb) + riyazi.zb module
-├── tests/                 # unittest suite (143 tests, 5 files)
+├── tests/                 # unittest suite (145 tests, 5 files)
 ├── run.py                 # launcher: python3 run.py file.zb
 ├── demo.sh                # run all examples with sample input
 ├── pyproject.toml         # pip install -e .  -> zaban / zaban-lsp / zaban-translate

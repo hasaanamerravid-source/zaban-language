@@ -140,6 +140,12 @@ class LexerTests(unittest.TestCase):
         lines, _ = run("\ufeffکہو \"ٹھیک\"")
         self.assertEqual(lines, ["ٹھیک"])
 
+    def test_bidi_isolates_ignored(self):
+        # Invisible LRI/PDI around Urdu words (for clean LTR rendering) parse
+        # exactly like plain source.
+        lines, _ = run("\u2066کہو\u2069 1 + 1")
+        self.assertEqual(lines, ["2"])
+
     def test_semicolon_separates_statements(self):
         lines, _ = run("رکھو x = 1؛ کہو x؛ کہو x + 1")
         self.assertEqual(lines, ["1", "2"])

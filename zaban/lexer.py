@@ -186,7 +186,14 @@ class Lexer:
                         self._add(TT.NEWLINE, "\n", start_line, start_col)
                 continue
 
-            if ch in " \t\u00a0\u200b" or ch.isspace():
+            # Invisible Unicode bidi/format controls are ignored so that
+            # bidi-isolated source files (LRI/PDI around Urdu words for clean
+            # rendering in LTR editors and GitHub) parse identically.
+            if (
+                ch in " \t\u00a0\u200b"
+                or ch in "\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+                or ch.isspace()
+            ):
                 self._advance()
                 continue
 

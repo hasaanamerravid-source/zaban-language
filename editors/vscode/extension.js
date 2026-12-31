@@ -47,25 +47,27 @@ class ZabaanClient {
     } catch (_) {
       /* keep the non-real path */
     }
-    // extensionRoot = .../zaban-language/editors/vscode  -> repo root is ../../
-    const repoRoot = path.resolve(extensionRoot, "..", "..");
-    const hasPackage = fs.existsSync(path.join(repoRoot, "zaban", "lsp.py"));
 
+    // 1) Bundled copy shipped inside the .vsix (works standalone).
+    const bundledDir = path.join(extensionRoot, "bundled");
+    const hasBundled = fs.existsSync(path.join(bundledDir, "zaban", "lsp.py"));
+    // 2) Repo checkout (when installed via editors/install.sh symlink).
+    const repoRoot = path.resolve(extensionRoot, "..", "..");
+    const hasRepo = !hasBundled && fs.existsSync(path.join(repoRoot, "zaban", "lsp.py"));
+
+    const sourceDir = hasBundled ? bundledDir : (hasRepo ? repoRoot : null);
     const env = Object.assign({}, process.env);
-    if (hasPackage) {
-      env.PYTHONPATH =
-        repoRoot +
-        path.delimiter +
-        (env.PYTHONPATH || "");
+    if (sourceDir) {
+      env.PYTHONPATH = sourceDir + path.delimiter + (env.PYTHONPATH || "");
     }
 
     if (explicit) {
-      return { command: explicit, args: [], cwd: hasPackage ? repoRoot : undefined, env };
+      return { command: explicit, args: [], cwd: sourceDir || undefined, env };
     }
     return {
       command: pythonPath,
       args: ["-m", "zaban.lsp"],
-      cwd: hasPackage ? repoRoot : undefined,
+      cwd: sourceDir || undefined,
       env,
     };
   }

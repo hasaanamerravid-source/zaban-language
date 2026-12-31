@@ -371,8 +371,22 @@ def translate(
             if convert_digits and word and all(digit_value(c) is not None for c in word):
                 out.append("".join(_digit_for(c, target) or c for c in word))
             else:
-                replacement = translate_word(word, target, include_builtins)
-                out.append(replacement if replacement is not None else word)
+                # Member names (after '.') and dictionary keys (before ':')
+                # refer to data/method names, NOT to built-ins — never rewrite
+                # them, or `.قسم` on an error dict would become `.type`.
+                prev = i - 1
+                while prev >= 0 and source[prev].isspace():
+                    prev -= 1
+                nxt = j
+                while nxt < n and source[nxt].isspace():
+                    nxt += 1
+                is_member = prev >= 0 and source[prev] == "."
+                is_key = nxt < n and source[nxt] == ":"
+                if is_member or is_key:
+                    out.append(word)
+                else:
+                    replacement = translate_word(word, target, include_builtins)
+                    out.append(replacement if replacement is not None else word)
             i = j
             continue
 

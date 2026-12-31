@@ -94,6 +94,26 @@ class KeywordTranslationTests(unittest.TestCase):
         self.assertEqual(translate("کہو سچ"), "print true")
         self.assertEqual(translate("kaho 1 + 1"), "کہو ۱ + ۱")
 
+    def test_member_names_and_dict_keys_are_not_translated(self):
+        # Built-in names used as method names or dict keys must keep their
+        # original spelling, otherwise `.قسم` on an error dict breaks.
+        self.assertEqual(
+            translate('کہو "a,b".ٹکڑے(",")', to="roman"),
+            'kaho "a,b".ٹکڑے(",")',
+        )
+        self.assertEqual(
+            translate("کہو غلطی.قسم", to="en"),
+            "print غلطی.قسم",
+        )
+        self.assertEqual(
+            translate('رکھو d = {قسم: "runtime"}', to="en"),
+            'let d = {قسم: "runtime"}',
+        )
+        self.assertEqual(
+            translate("کہو لمبائی([1, 2])", to="en"),
+            "print len([1, 2])",
+        )
+
 
 class SemanticRoundTripTests(unittest.TestCase):
     SOURCE_EN = (

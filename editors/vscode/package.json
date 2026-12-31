@@ -5,6 +5,14 @@
   "version": "1.1.0",
   "publisher": "zaban-lang",
   "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hasaanamerravid-source/zaban-language.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hasaanamerravid-source/zaban-language/issues"
+  },
   "engines": {
     "vscode": "^1.75.0"
   },
