@@ -189,6 +189,15 @@ p code, li code, h3 code, .sec-aside code {
 .copy-btn:hover { color: var(--code-cream); border-color: rgba(236, 226, 205, .42); }
 .copy-btn.copied { color: var(--code-sand); border-color: rgba(214, 194, 149, .55); }
 
+.bench-title { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.tr-copy {
+  font-family: var(--font-mono); font-size: 11px; color: var(--code-muted);
+  background: transparent; border: 1px solid rgba(236, 226, 205, .18); border-radius: 7px;
+  padding: 4px 11px; cursor: pointer; transition: all .16s ease;
+}
+.tr-copy:hover { color: var(--code-cream); border-color: rgba(236, 226, 205, .42); }
+.tr-copy.copied { color: var(--code-sand); border-color: rgba(214, 194, 149, .55); }
+
 .term pre { margin: 0; padding: 20px 22px 8px; overflow-x: auto; }
 .term code { font-size: 14px; line-height: 1.9; color: var(--code-ink); white-space: pre; }
 .term-out {

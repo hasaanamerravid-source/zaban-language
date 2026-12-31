@@ -25,6 +25,17 @@
   /* ---------- code variant tabs ---------- */
   var tabs = document.querySelectorAll(".code-tab");
   var panels = document.querySelectorAll(".code-panel");
+  var COPY_LABEL = { ur: "Copy · اردو", roman: "Copy · Roman", en: "Copy · English" };
+
+  function syncCopyLabel(scope, variant) {
+    var btn = scope ? scope.querySelector(".copy-btn") : null;
+    if (btn) {
+      var label = COPY_LABEL[variant] || "Copy";
+      btn.textContent = label;
+      btn.setAttribute("data-label", label);
+    }
+  }
+
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var variant = tab.getAttribute("data-variant");
@@ -36,7 +47,14 @@
       panels.forEach(function (p) {
         p.classList.toggle("active", p.getAttribute("data-panel") === variant);
       });
+      syncCopyLabel(tab.closest(".spec-code"), variant);
     });
+  });
+
+  // Initialise the code-card copy label to the default active script.
+  document.querySelectorAll(".spec-code").forEach(function (sc) {
+    var active = sc.querySelector(".code-panel.active");
+    syncCopyLabel(sc, active ? active.getAttribute("data-panel") : "ur");
   });
 
   /* ---------- syntax-highlight static blocks ---------- */
@@ -164,6 +182,13 @@
     if (direction) direction.addEventListener("change", runTranslate);
     if (runBtn) runBtn.addEventListener("click", runTranslate);
     runTranslate();
+
+    var trCopyBtn = document.getElementById("tr-copy");
+    if (trCopyBtn) {
+      trCopyBtn.addEventListener("click", function () {
+        copyText(output.textContent, trCopyBtn);
+      });
+    }
   }
 
   document.querySelectorAll("[data-sample]").forEach(function (chip) {
