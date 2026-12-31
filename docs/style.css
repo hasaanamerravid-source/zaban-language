@@ -77,13 +77,16 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 /* inline code in prose */
 p code, li code, h3 code, .sec-aside code {
-  font-size: .8em;
+  font-size: .82em;
   background: var(--paper-3);
   border: 1px solid var(--line);
   padding: 1px 7px;
   border-radius: 6px;
   color: var(--clay-deep);
-  white-space: nowrap;
+  unicode-bidi: isolate;
+  direction: ltr;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* ============================ BUTTONS ============================ */
