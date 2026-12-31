@@ -126,6 +126,8 @@ class Parser:
             return self._import_stmt(tok.line)
         if self._match(TT.TRY):
             return self._try_stmt(tok.line)
+        if self._match(TT.CLASS):
+            return self._class_def(tok.line)
 
         if self._match(TT.MATCH):
             line = tok.line
@@ -287,6 +289,11 @@ class Parser:
             line=line, var_name=var_tok.value, iterable=iterable, body=body
         )
 
+    def _class_def(self, line: int) -> ast.ClassDef:
+        name_tok = self._expect(TT.IDENT, "«کلاس» کے بعد کلاس کا نام")
+        body = self._block()
+        return ast.ClassDef(line=line, name=name_tok.value, body=body)
+
     def _return_stmt(self, line: int) -> ast.ReturnStmt:
         value = None
         if not self._at_boundary():
@@ -306,10 +313,28 @@ class Parser:
     def _import_stmt(self, line: int) -> ast.ImportStmt:
         path_tok = self._expect(TT.STRING, "«درآمد» کے بعد فائل کا نام (متن)")
         alias = None
+        export_names = None
         if self._match(TT.AS):
-            alias_tok = self._expect(TT.IDENT, "«بطور» کے بعد ماڈیول کا نام")
-            alias = alias_tok.value
-        return ast.ImportStmt(line=line, path=path_tok.value, alias=alias)
+            if self._check(TT.LBRACKET):
+                # Explicit export list: درآمد "x.zb" بطور [a, b]
+                self._advance()  # [
+                export_names = []
+                while not self._check(TT.RBRACKET):
+                    name = self._expect(TT.IDENT, "برآمد میں نام")
+                    export_names.append(name.value)
+                    if not self._match(TT.COMMA) and not self._check(TT.RBRACKET):
+                        raise ZabaanParseError(
+                            "برآمد میں نام علیحدہ ہونی چاہئیں",
+                            "Export list requires comma-separated names",
+                            line, self._cur().col,
+                        )
+                self._expect(TT.RBRACKET, "برآمد کے اختتام پر «]»")
+            else:
+                alias_tok = self._expect(TT.IDENT, "«بطور» کے بعد ماڈیول کا نام")
+                alias = alias_tok.value
+        return ast.ImportStmt(
+            line=line, path=path_tok.value, alias=alias, export_names=export_names
+        )
 
     def _try_stmt(self, line: int) -> ast.TryStmt:
         try_body = self._block()

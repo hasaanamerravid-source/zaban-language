@@ -40,6 +40,7 @@ class TT:
     ELIF = "ELIF"
     MATCH = "MATCH"
     CASE = "CASE"
+    CLASS = "CLASS"
 
     # operators
     PLUS = "PLUS"

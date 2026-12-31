@@ -56,6 +56,10 @@ URDU_KW: dict[str, str] = {
     TT.TRY: "کوشش",
     TT.CATCH: "پکڑو",
     TT.FINALLY: "آخرکار",
+    TT.CLASS: "کلاس",
+    TT.ELIF: "ورنہ_اگر",
+    TT.MATCH: "ملائیں",
+    TT.CASE: "صورت",
 }
 
 EN_KW: dict[str, str] = {
@@ -81,6 +85,10 @@ EN_KW: dict[str, str] = {
     TT.TRY: "try",
     TT.CATCH: "catch",
     TT.FINALLY: "finally",
+    TT.CLASS: "class",
+    TT.ELIF: "elif",
+    TT.MATCH: "match",
+    TT.CASE: "case",
 }
 
 ROMAN_KW: dict[str, str] = {
@@ -106,6 +114,10 @@ ROMAN_KW: dict[str, str] = {
     TT.TRY: "try",
     TT.CATCH: "catch",
     TT.FINALLY: "finally",
+    TT.CLASS: "class",
+    TT.ELIF: "elif",
+    TT.MATCH: "match",
+    TT.CASE: "case",
 }
 
 _KW_TARGETS = {"ur": URDU_KW, "en": EN_KW, "roman": ROMAN_KW}

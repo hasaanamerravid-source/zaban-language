@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the extended example programs (10-13) end-to-end."""
+"""Run the extended example programs (10-14) end-to-end."""
 
 from __future__ import annotations
 
@@ -53,6 +53,13 @@ class ExtendedExamplesTests(unittest.TestCase):
         self.assertIn("فنکشن greet", joined)
         self.assertIn('print "ہیلو"', joined)
         self.assertIn("kaho sach", joined)
+
+    def test_14_classes(self):
+        lines = run_file("14_classes.zb")
+        joined = "\n".join(lines)
+        self.assertIn("علی", joined)
+        self.assertIn("ہارون", joined)
+        self.assertIn("8", joined)
 
     def test_module_library_itself_runs(self):
         # The shared module contains only definitions and should run cleanly.

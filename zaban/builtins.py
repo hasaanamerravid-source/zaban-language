@@ -444,6 +444,50 @@ def b_json_dump(interp, args: list[Any]) -> Any:
 
 
 # ---------------------------------------------------------------------------
+# Number-to-words (English for now; Urdu number words can follow later)
+# ---------------------------------------------------------------------------
+_ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+         "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+         "seventeen", "eighteen", "nineteen"]
+_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def _int_to_words(n: int) -> str:
+    if n < 0:
+        return "minus " + _int_to_words(-n)
+    if n == 0:
+        return ""
+    parts: list[str] = []
+    for div, word in ((1000000000, "billion"), (1000000, "million"), (1000, "thousand")):
+        if n >= div:
+            g, n = divmod(n, div)
+            parts.append(f"{_int_to_words(g)} {word}")
+    if n >= 100:
+        parts.append(f"{_ONES[n // 100]} hundred")
+        n %= 100
+    if n >= 20:
+        parts.append(f"{_TENS[n // 10]}-{_ONES[n % 10]}")
+    elif n > 0:
+        parts.append(_ONES[n])
+    return " ".join(x for x in parts if x)
+
+
+def b_num_to_words(interp, args: list[Any]) -> Any:
+    if not args:
+        raise ZabaanRuntimeError(
+            "الفاظ_میں کے لیے عدد لازمی ہے",
+            "num_to_words needs a number argument",
+        )
+    n = args[0]
+    if not is_integer(n):
+        raise ZabaanRuntimeError(
+            "الفاظ_میں ایک صحیح عدد (integer) لازمی ہے، لیکن دیا گیا متغیر متن ہے",
+            "num_to_words expects an integer, got " + type_name(n),
+        )
+    return _int_to_words(int(n))
+
+
+# ---------------------------------------------------------------------------
 # Registration table: (names, arity, implementation)
 # arity: int = exact; (min, max) with max=None = unbounded above
 # ---------------------------------------------------------------------------
@@ -482,6 +526,7 @@ SPECS: list[tuple[list[str], "int | tuple[int, int | None]", Callable]] = [
     (["فائل_لکھو", "fileladho", "write_file"], 2, b_write_file),
     (["جے_پڑھو", "jepadho", "json_parse", "parse_json"], 1, b_json_load),
     (["جے_لکھو", "jeldho", "json_stringify", "stringify_json"], 1, b_json_dump),
+    (["الفاظ_میں", "لفظ_میں", "num_to_words", "number_to_words"], 1, b_num_to_words),
 ]
 
 

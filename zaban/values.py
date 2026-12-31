@@ -134,6 +134,22 @@ def normalize_key(key: Any):
     )
 
 
+@dataclass
+class ClassValue:
+    """A class created by a `کلاس` block.
+
+    ``fields`` are the class-level variable defaults; ``methods`` maps a
+    method name to its UserFunction.  Instances are ZDicts that carry
+    the fields and bound methods; ``یہ`` (this) inside a method refers
+    to the instance.
+    """
+
+    name: str
+    fields: dict = field(default_factory=dict)
+    methods: dict = field(default_factory=dict)
+    line: int = 1
+
+
 class ZDict:
     """Ordered dictionary with normalized, type-stable keys."""
 
@@ -202,6 +218,8 @@ class ZDict:
 def type_name(v: Any) -> str:
     if v is None:
         return "خالی"
+    if isinstance(v, ClassValue):
+        return "کلاس"
     if isinstance(v, bool):
         return "منطقی"
     if is_number(v):

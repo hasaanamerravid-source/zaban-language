@@ -103,6 +103,7 @@ _RAW_KEYWORDS: dict[str, str] = {
     "ملائیں": TT.MATCH,
     "صورت": TT.CASE,
     "ورنہ_اگر": TT.ELIF,
+    "کلاس": TT.CLASS,
     # extra natural aliases (design review §3)
     "پرنٹ": TT.PRINT,
     "بولو": TT.PRINT,
@@ -122,6 +123,7 @@ _RAW_KEYWORDS: dict[str, str] = {
     "surat": TT.CASE,
     "elif": TT.ELIF,
     "warna_agar": TT.ELIF,
+    "class": TT.CLASS,
     "jari_rakho": TT.CONTINUE,
 }
 

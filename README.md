@@ -83,6 +83,10 @@ library, examples and a test suite. You can write it in **Urdu script**
   - destructuring: `رکھو [a، b] = [1, 2]` and `رکھو {x: a} = {...}`
   - file I/O (`فائل_پڑھو` / `فائل_لکھو`) and JSON (`جے_پڑھو` /
     `جے_لکھو`) built-ins
+  - **classes** via `کلاس` blocks: fields, methods, `یہ` (this),
+    instantiation by calling the class name
+  - number-to-words (`الفاظ_میں`), circular import detection and
+    explicit import export lists (`درآمد "x.zb" بطور [a, b]`)
   - functions, parameters, return values, recursion, **closures**
   - list indexing (including negative indices) and index assignment
   - **dictionaries / objects** (`{نام: "علی"}`) with dot & bracket access,
@@ -146,7 +150,7 @@ python3 -m pip install -e .
 # install editor support (VS Code family + Vim/Neovim)
 bash editors/install.sh
 
-# run the test suite (145 tests)
+# run the test suite (180 tests)
 python3 -m unittest discover -s tests -v
 ```
 
@@ -259,6 +263,31 @@ Functions close over their defining scope, so counters and private state work:
 ⁦رکھو⁩ c = ⁦کاؤنٹر_بناؤ⁩()
 ⁦کہو⁩ c()    # 1
 ⁦کہو⁩ c()    # 2
+```
+
+### کلاس / Classes
+
+```
+کلاس شخص {
+    رکھو نام = "علی"
+    فنکشن نماں(ن) { واپس ن }
+}
+رکھو p = شخص()
+کہو p.نام
+کہو p.نماں("ہارون")
+```
+
+کلاس بلاک میں صرف `رکھو` (fields) اور `فنکشن` (methods) ہیں۔
+instance بنانے کے لیے کلاس کا نام `()` کال کر دیں؛
+مثلاً تھارے میں `یہ` (this) current instance کو دکھائے گا۔
+
+```
+کلاس کلہ {
+    رکھو x = 5
+    فنکشن اضافہ(ن) { واپس یہ.x + ن }
+}
+رکھو o = کلہ()
+کہو o.اضافہ(3)    # 8
 ```
 
 ### فہرستیں اور متن / Lists & strings
@@ -416,6 +445,7 @@ identical output.
 | `توڑو`, `روکو` | `toro`, `roko`, `break` | break loop |
 | `چھوڑو`, `اگلا` | `chhodo`, `skip`, `agla`, `continue` | continue loop |
 | `ورنہ_اگر` | `warna_agar`, `elif` | ورنہ اگر / else if |
+| `کلاس` | `class` | کلاس تعریف |
 | `ملائیں` | `match`, `milayein` | موڈ / match |
 | `صورت` | `case`, `surat` | صورت / case |
 | `پرنٹ` | `print`, `bol` | پرنٹ / print |
@@ -498,6 +528,7 @@ identical output.
 | `فائل_لکھو(مسداد, متن)` | `write_file` | فائل میں متن لکھیں |
 | `جے_پڑھو(متن)` | `json_parse`, `parse_json` | JSON متن پڑھیں (ڈکشنری/فہرست/اعداد) |
 | `جے_لکھو(قدر)` | `json_stringify`, `stringify_json` | قدر کو JSON متن بنائیں |
+| `الفاظ_میں(n)` | `num_to_words`, `number_to_words` | عدد کے الفاظ (انگریزی) |
 
 ---
 
@@ -605,6 +636,7 @@ Run `python3 editors/bidi_wrap.py` to apply this to your own files.
 | `11_error_handling.zb` | کوشش/پکڑو/آخرکار + پھینکو |
 | `12_modules.zb` + `riyazi.zb` | ماڈیول import/as |
 | `13_translation.zb` | `ترجمہ()` سے کوڈ کا ترجمہ |
+| `14_classes.zb` | کلاس، fields، methods، `یہ` (this) |
 
 انٹرایکٹو مثالوں کو خود چلائیں:
 
@@ -623,13 +655,17 @@ bash demo.sh
 
 ## ٹیسٹ / Tests
 
-`tests/` میں **145 ٹیسٹ** پانچ فائلوں میں ہیں:
+`tests/` میں **180 ٹیسٹ** پانچ فائلوں میں ہیں:
 
 * `test_language.py` — بنیادی زبان (لفظیات، نحو، تشریح، غلطیاں، مثالیں، CLI)
 * `test_advanced.py` — ڈکشنری، try/catch/finally، ماڈیولز، انٹرپولیشن
 * `test_translator.py` — اردو ↔ انگریزی/رومن ترجمہ اور semantic round-trips
 * `test_lsp.py` — JSON-RPC پر لینگویج سرور کا end-to-end ٹیسٹ
 * `test_examples_extended.py` — تمام نئی مثالوں کا اجرا
+* `test_phase1.py` — Phase 1: multi-line strings، destructuring، elif،
+  match/case، indexed for، keyword aliases، فائل I/O اور JSON
+* `test_classes.py` — کلاس، fields، methods، `یہ` (this)
+* `test_phase2.py` — number-to-words، circular import، export lists
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -668,7 +704,7 @@ zaban-language/
 │   ├── build_editors.py   # regenerates highlighters from live keyword tables
 │   └── install.sh
 ├── examples/              # 13 numbered programs (.zb) + riyazi.zb module
-├── tests/                 # unittest suite (145 tests, 5 files)
+├── tests/                 # unittest suite (180 tests, 6 files)
 ├── run.py                 # launcher: python3 run.py file.zb
 ├── demo.sh                # run all examples with sample input
 ├── pyproject.toml         # pip install -e .  -> zaban / zaban-lsp / zaban-translate
@@ -722,16 +758,16 @@ result / side effects (print, input, lists…)
 
 یہ زبان سیکھنے اور استعمال کے لیے مکمل ہے مگر ابھی چھوٹی ہے۔ موجودہ حدود:
 
-- classes / inheritance اور user-defined types نہیں (ڈکشنری آبجیکٹ کا کام
-  کرتی ہے)۔
-- strings ایک سطر کی ہیں (ملٹی لائن کے لیے `\n` استعمال کریں)۔
+- inheritance اور user-defined types نہیں (کلاس موجود ہیں لیکن
+  inheritance کی حمایت نہیں)۔
+- strings عام طور پر ایک سطر کی ہیں؛ ملتوں کے لیے `"""..."""` استعمال کریں
 - انٹرپریٹر tree-walking ہے، رفتار پر توجہ نہیں۔
 - Helix کے لیے tree-sitter grammar ابھی نہیں (LSP سپورٹ موجود ہے)۔
 - translator صرف زبان کے الفاظ/بلٹ انز/ہندسے بدلتا ہے؛ صارف کے رکھے نام اور
   قدرتی زبان کے تبصروں کا ترجمہ نہیں کرتا۔
 
-ممکنہ اگلے قدم: classes/prototypes، tree-sitter grammar، مزید stdlib
-(file I/O, JSON, math)، اور WebAssembly/JS پورٹ تاکہ براؤزر میں چل سکے۔
+ممکنہ اگلے قدم: inheritance، optional type annotations، tree-sitter grammar،
+مزید stdlib، اور WebAssembly/JS پورٹ تاکہ براؤزر میں چل سکے۔
 
 ---
 

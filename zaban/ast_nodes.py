@@ -200,6 +200,13 @@ class MatchStmt(Node):
 
 
 @dataclass
+class ClassDef(Node):
+    name: str = ""
+    body: list = field(default_factory=list)
+
+
+@dataclass
 class ImportStmt(Node):
     path: str = ""
     alias: "str | None" = None
+    export_names: "list | None" = None

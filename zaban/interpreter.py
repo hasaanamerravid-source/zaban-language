@@ -18,6 +18,7 @@ from .parser import parse_source
 from .urdu import fold_word
 from .values import (
     BuiltinFunction,
+    ClassValue,
     Environment,
     UserFunction,
     ZDict,
@@ -53,6 +54,7 @@ class Interpreter:
         self.global_env = Environment(parent=self.builtins_env)
         # Module system state.
         self.module_cache: dict[str, ZDict] = {}
+        self._loading_modules: set[str] = set()
         self.current_file: str | None = None
 
     # ------------------------------------------------------------------ run
@@ -237,11 +239,70 @@ class Interpreter:
             self._eval(stmt.expr, env)
             return
 
+        if isinstance(stmt, ast.ClassDef):
+            self._exec_class(stmt, env)
+            return
+
         raise ZabaanRuntimeError(
             f"نامعلوم بیان کی قسم: {type(stmt).__name__}",
             f"Unknown statement node {type(stmt).__name__}",
             getattr(stmt, "line", None),
         )
+
+    def _exec_class(self, stmt: ast.ClassDef, env: Environment) -> None:
+        """Execute a `کلاس` block.
+
+        Only variable declarations (class fields) and function definitions
+        (methods) are allowed in a class body.  Instances are ZDicts that
+        carry the field defaults; inside a method, `یہ` (this) refers to
+        the instance.
+        """
+        class_env = Environment(parent=env)
+        fields: dict[str, Any] = {}
+        methods: dict[str, UserFunction] = {}
+        for s in stmt.body:
+            if isinstance(s, ast.VarDecl):
+                value = self._eval(s.value, class_env) if s.value is not None else None
+                class_env.define(s.name, value)
+                fields[s.name] = value
+            elif isinstance(s, ast.FuncDef):
+                fn = UserFunction(
+                    name=s.name,
+                    params=s.params,
+                    body=s.body,
+                    closure=class_env,
+                    line=s.line,
+                )
+                class_env.define(s.name, fn)
+                methods[s.name] = fn
+            else:
+                raise ZabaanRuntimeError(
+                    "کلاس کی بلاک میں صرف رکھو اور فنکشن تعریف کیے جا سکتے ہیں",
+                    "A class body may only contain variable declarations and function definitions",
+                    stmt.line,
+                )
+        class_value = ClassValue(
+            name=stmt.name, fields=fields, methods=methods, line=stmt.line
+        )
+        env.define(stmt.name, class_value)
+
+    def _instantiate_class(self, class_value: ClassValue) -> ZDict:
+        """Create an instance (a ZDict) from a ClassValue."""
+        instance = ZDict()
+        for k, v in class_value.fields.items():
+            instance.set(k, v)
+        for mname, fn in class_value.methods.items():
+            # Bind `یہ` to the instance inside the method's closure.
+            m_env = Environment(parent=fn.closure)
+            m_env.define(fold_word("یہ"), instance)
+            bound = UserFunction(
+                name=fn.name,
+                params=fn.params,
+                body=fn.body,
+                closure=m_env,
+            )
+            instance.set(mname, bound)
+        return instance
 
     def _exec_assign(self, stmt: ast.Assign, env: Environment) -> None:
         target = stmt.target
@@ -359,35 +420,50 @@ class Interpreter:
         key = str(resolved)
         if key in self.module_cache:
             return self.module_cache[key]
-
-        try:
-            source = resolved.read_text(encoding="utf-8")
-        except OSError as err:
+        if key in self._loading_modules:
             raise ZabaanRuntimeError(
-                f"ماڈیول پڑھنے میں ناکامی: «{raw_path}»",
-                f"Could not read module {raw_path!r}: {err}",
+                f"گردشی درآمد: ماڈیول «{raw_path}» اپ لوڈ ہو رہا ہے",
+                f"Circular import of module {raw_path!r}",
                 line,
             )
 
-        program = parse_source(source)
-        module_env = Environment(parent=self.builtins_env)
-        previous_file = self.current_file
-        self.current_file = key
+        self._loading_modules.add(key)
         try:
-            self._execute_top_level(program, module_env)
-        finally:
-            self.current_file = previous_file
+            try:
+                source = resolved.read_text(encoding="utf-8")
+            except OSError as err:
+                raise ZabaanRuntimeError(
+                    f"ماڈیول پڑھنے میں ناکامی: «{raw_path}»",
+                    f"Could not read module {raw_path!r}: {err}",
+                    line,
+                )
 
-        namespace = ZDict()
-        for name, value in module_env.vars.items():
-            namespace.set(name, value)
-        self.module_cache[key] = namespace
-        return namespace
+            program = parse_source(source)
+            module_env = Environment(parent=self.builtins_env)
+            previous_file = self.current_file
+            self.current_file = key
+            try:
+                self._execute_top_level(program, module_env)
+            finally:
+                self.current_file = previous_file
+
+            namespace = ZDict()
+            for name, value in module_env.vars.items():
+                namespace.set(name, value)
+            self.module_cache[key] = namespace
+            return namespace
+        finally:
+            self._loading_modules.discard(key)
 
     def _exec_import(self, stmt: ast.ImportStmt, env: Environment) -> None:
         namespace = self._load_module(stmt.path, stmt.line)
         if stmt.alias:
             env.define(stmt.alias, namespace)
+        elif stmt.export_names is not None:
+            # Explicit export list: only the listed names become visible.
+            for name in stmt.export_names:
+                if namespace.has(name):
+                    env.define(name, namespace.get(name))
         else:
             for name in namespace.keys():
                 env.define(name, namespace.get(name))
@@ -479,6 +555,10 @@ class Interpreter:
     def _eval_call(self, node: ast.CallExpr, env: Environment):
         callee = self._eval(node.callee, env)
         args = [self._eval(a, env) for a in node.args]
+
+        if isinstance(callee, ClassValue):
+            # Calling a class name creates an instance.
+            return self._instantiate_class(callee)
 
         if isinstance(callee, UserFunction):
             if len(args) != len(callee.params):
