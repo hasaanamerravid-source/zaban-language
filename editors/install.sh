@@ -13,7 +13,7 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 EXT_FOLDER="$HERE/vscode"
-EXT_LINK_NAME="zaban-lang.zaban-1.1.0"
+EXT_LINK_NAME="zaban-lang.zaban-1.2.0"
 
 WITH_PIP=0
 FORCE_ALL=0

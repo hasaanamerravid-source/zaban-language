@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zaban-lang"
-version = "1.1.0"
+version = "1.2.0"
 description = "زبان Zabān — a programming language that works in Urdu (and Roman Urdu), with interpreter, REPL, LSP and editor support."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -53,10 +53,10 @@ HOME=/tmp/zaban-fakehome bash editors/install.sh --all
 **Easiest:** `bash editors/install.sh`, then restart the editor.
 
 **Manual:** symlink (or copy) the `editors/vscode` folder into your extensions
-directory using the folder name `zaban-lang.zaban-1.1.0`:
+directory using the folder name `zaban-lang.zaban-1.2.0`:
 
 ```bash
-ln -s "$PWD/editors/vscode" ~/.vscode/extensions/zaban-lang.zaban-1.1.0
+ln -s "$PWD/editors/vscode" ~/.vscode/extensions/zaban-lang.zaban-1.2.0
 # Cursor:  ~/.cursor/extensions/...
 # VSCodium: ~/.vscode-oss/extensions/...
 ```

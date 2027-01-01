@@ -193,7 +193,7 @@
 			<key>name</key>
 			<string>keyword.declaration.zaban</string>
 			<key>match</key>
-			<string>(?&lt;![\p{L}\p{N}_])(?:function|banao|rakho|فنکشن|kaam|بناؤ|رکھو|fun|let|var|کام|fn)(?![\p{L}\p{N}_])</string>
+			<string>(?&lt;![\p{L}\p{N}_])(?:function|banao|class|rakho|فنکشن|kaam|بناؤ|رکھو|کلاس|fun|let|var|کام|fn)(?![\p{L}\p{N}_])</string>
 		</dict>
 		<key>logic</key>
 		<dict>
@@ -207,21 +207,21 @@
 			<key>name</key>
 			<string>constant.language.zaban</string>
 			<key>match</key>
-			<string>(?&lt;![\p{L}\p{N}_])(?:false|jhoot|khali|none|null|sach|true|جھوٹ|خالی|سچ)(?![\p{L}\p{N}_])</string>
+			<string>(?&lt;![\p{L}\p{N}_])(?:کوئی_نہیں|false|jhoot|khali|none|null|sach|true|جھوٹ|خالی|صحیح|سچ)(?![\p{L}\p{N}_])</string>
 		</dict>
 		<key>control</key>
 		<dict>
 			<key>name</key>
 			<string>keyword.control.zaban</string>
 			<key>match</key>
-			<string>(?&lt;![\p{L}\p{N}_])(?:continue|finally|include|chhodo|import|return|آخرکار|break|catch|likho|print|wapis|warna|while|درآمد|چھوڑو|agar|agla|bolo|else|kaho|mein|roko|skip|toro|اگلا|بطور|توڑو|روکو|لکھو|واپس|ورنہ|پکڑو|کوشش|for|har|jab|men|try|اگر|میں|کہو|as|if|in|جب|ہر)(?![\p{L}\p{N}_])</string>
+			<string>(?&lt;![\p{L}\p{N}_])(?:jari_rakho|warna_agar|جاری_رکھو|continue|milayein|ورنہ_اگر|finally|include|chhodo|import|return|آخرکار|ملائیں|break|catch|likho|match|print|surat|wapis|warna|while|درآمد|چھوڑو|agar|agla|bolo|case|elif|else|kaho|mein|roko|skip|toro|اگلا|بطور|بولو|توڑو|روکو|صورت|لکھو|واپس|ورنہ|پرنٹ|پکڑو|کوشش|for|har|jab|men|try|اگر|ختم|میں|کہو|as|if|in|جب|ہر)(?![\p{L}\p{N}_])</string>
 		</dict>
 		<key>builtins</key>
 		<dict>
 			<key>name</key>
 			<string>support.function.builtin.zaban</string>
 			<key>match</key>
-			<string>(?&lt;![\p{L}\p{N}_])(?:convert_code|extend_dict|raise_error|remove_key|translate|chabiyan|contains|includes|entries|poochho|replace|tarjuma|append|delete|lambai|length|mojood|mutlaq|nikalo|number|phenko|poocho|random|shamil|string|typeof|values|لمبائی|پھینکو|چابیاں|aqdar|badlo|floor|input|items|lower|merge|qisam|range|round|split|strip|taqat|throw|tukde|upper|zyada|اقدار|اوپری|ترجمہ|رینڈم|زیادہ|موجود|نکالو|پوچھو|adad|ceil|hadd|hazf|jodo|join|jore|keys|matn|push|read|trim|type|بدلو|جوڑو|جوڑے|شامل|طاقت|مطلق|نیچے|ٹکڑے|abs|gol|int|kam|len|max|min|num|pop|pow|str|zam|حذف|عدد|فرش|قسم|متن|ٹرم|چھت|گول|حد|ضم|کم)(?![\p{L}\p{N}_])</string>
+			<string>(?&lt;![\p{L}\p{N}_])(?:number_to_words|json_stringify|stringify_json|convert_code|num_to_words|extend_dict|raise_error|json_parse|parse_json|remove_key|write_file|fileladho|filepadho|read_file|translate|الفاظ_میں|فائل_لکھو|فائل_پڑھو|chabiyan|contains|includes|entries|jepadho|poochho|replace|tarjuma|جے_لکھو|جے_پڑھو|لفظ_میں|append|delete|jeldho|lambai|length|mojood|mutlaq|nikalo|number|phenko|poocho|random|shamil|string|typeof|values|لمبائی|پھینکو|چابیاں|aqdar|badlo|floor|input|items|lower|merge|qisam|range|round|split|strip|taqat|throw|tukde|upper|zyada|اقدار|اوپری|ترجمہ|رینڈم|زیادہ|موجود|نکالو|پوچھو|adad|ceil|hadd|hazf|jodo|join|jore|keys|matn|push|read|trim|type|بدلو|جوڑو|جوڑے|شامل|طاقت|مطلق|نیچے|ٹکڑے|abs|gol|int|kam|len|max|min|num|pop|pow|str|zam|حذف|عدد|فرش|قسم|متن|ٹرم|چھت|گول|حد|ضم|کم)(?![\p{L}\p{N}_])</string>
 		</dict>
 		<key>operators</key>
 		<dict>

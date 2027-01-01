@@ -17,15 +17,16 @@ syn match zabanInterp /{[^}]*}/ contained
 
 syn match zabanNumber /\v<(\d+(\.\d+)?|[۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩]+)>/
 
-syn keyword zabanDecl function banao rakho فنکشن kaam بناؤ رکھو fun let var کام fn
-syn keyword zabanControl continue finally include chhodo import return آخرکار break catch likho print wapis warna while درآمد چھوڑو agar agla bolo else kaho mein roko skip toro اگلا بطور توڑو روکو لکھو
-syn keyword zabanControl واپس ورنہ پکڑو کوشش for har jab men try اگر میں کہو as if in جب ہر
+syn keyword zabanDecl function banao class rakho فنکشن kaam بناؤ رکھو کلاس fun let var کام fn
+syn keyword zabanControl jari_rakho warna_agar جاری_رکھو continue milayein ورنہ_اگر finally include chhodo import return آخرکار ملائیں break catch likho match print surat wapis warna while درآمد چھوڑو agar agla bolo case elif else
+syn keyword zabanControl kaho mein roko skip toro اگلا بطور بولو توڑو روکو صورت لکھو واپس ورنہ پرنٹ پکڑو کوشش for har jab men try اگر ختم میں کہو as if in جب
+syn keyword zabanControl ہر
 syn keyword zabanLogic nahin nahi نہیں and aur not اور or ya یا
-syn keyword zabanConst false jhoot khali none null sach true جھوٹ خالی سچ
-syn keyword zabanBuiltin convert_code extend_dict raise_error remove_key translate chabiyan contains includes entries poochho replace tarjuma append delete lambai length mojood mutlaq nikalo number phenko poocho random shamil string typeof values لمبائی پھینکو چابیاں
-syn keyword zabanBuiltin aqdar badlo floor input items lower merge qisam range round split strip taqat throw tukde upper zyada اقدار اوپری ترجمہ رینڈم زیادہ موجود نکالو پوچھو adad ceil hadd hazf jodo
-syn keyword zabanBuiltin join jore keys matn push read trim type بدلو جوڑو جوڑے شامل طاقت مطلق نیچے ٹکڑے abs gol int kam len max min num pop pow str zam حذف عدد
-syn keyword zabanBuiltin فرش قسم متن ٹرم چھت گول حد ضم کم
+syn keyword zabanConst کوئی_نہیں false jhoot khali none null sach true جھوٹ خالی صحیح سچ
+syn keyword zabanBuiltin number_to_words json_stringify stringify_json convert_code num_to_words extend_dict raise_error json_parse parse_json remove_key write_file fileladho filepadho read_file translate الفاظ_میں فائل_لکھو فائل_پڑھو chabiyan contains includes entries jepadho poochho replace tarjuma جے_لکھو جے_پڑھو لفظ_میں append
+syn keyword zabanBuiltin delete jeldho lambai length mojood mutlaq nikalo number phenko poocho random shamil string typeof values لمبائی پھینکو چابیاں aqdar badlo floor input items lower merge qisam range round split strip
+syn keyword zabanBuiltin taqat throw tukde upper zyada اقدار اوپری ترجمہ رینڈم زیادہ موجود نکالو پوچھو adad ceil hadd hazf jodo join jore keys matn push read trim type بدلو جوڑو جوڑے شامل
+syn keyword zabanBuiltin طاقت مطلق نیچے ٹکڑے abs gol int kam len max min num pop pow str zam حذف عدد فرش قسم متن ٹرم چھت گول حد ضم کم
 
 hi def link zabanComment Comment
 hi def link zabanString String

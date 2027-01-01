@@ -1,11 +1,23 @@
 {
   "اگر / if": {
-    "prefix": ["اگر", "agar", "if"],
-    "body": ["اگر ${1:شرط} {", "    $0", "}"],
+    "prefix": [
+      "اگر",
+      "agar",
+      "if"
+    ],
+    "body": [
+      "اگر ${1:شرط} {",
+      "    $0",
+      "}"
+    ],
     "description": "اگر/if statement"
   },
   "اگر ورنہ / if else": {
-    "prefix": ["اگرورنہ", "ifelse", "agarwarna"],
+    "prefix": [
+      "اگرورنہ",
+      "ifelse",
+      "agarwarna"
+    ],
     "body": [
       "اگر ${1:شرط} {",
       "    $2",
@@ -16,37 +28,87 @@
     "description": "if / else"
   },
   "جب / while": {
-    "prefix": ["جب", "jab", "while"],
-    "body": ["جب ${1:شرط} {", "    $0", "}"],
+    "prefix": [
+      "جب",
+      "jab",
+      "while"
+    ],
+    "body": [
+      "جب ${1:شرط} {",
+      "    $0",
+      "}"
+    ],
     "description": "while loop"
   },
   "ہر / for": {
-    "prefix": ["ہر", "har", "for", "foreach"],
-    "body": ["ہر ${1:آئٹم} میں ${2:فہرست} {", "    $0", "}"],
+    "prefix": [
+      "ہر",
+      "har",
+      "for",
+      "foreach"
+    ],
+    "body": [
+      "ہر ${1:آئٹم} میں ${2:فہرست} {",
+      "    $0",
+      "}"
+    ],
     "description": "for-each loop"
   },
   "فنکشن / function": {
-    "prefix": ["فنکشن", "function", "fn", "fun"],
-    "body": ["فنکشن ${1:نام}(${2:پیرامیٹرز}) {", "    $0", "}"],
+    "prefix": [
+      "فنکشن",
+      "function",
+      "fn",
+      "fun"
+    ],
+    "body": [
+      "فنکشن ${1:نام}(${2:پیرامیٹرز}) {",
+      "    $0",
+      "}"
+    ],
     "description": "function definition"
   },
   "کہو / print": {
-    "prefix": ["کہو", "kaho", "print"],
-    "body": ["کہو $0"],
+    "prefix": [
+      "کہو",
+      "kaho",
+      "print"
+    ],
+    "body": [
+      "کہو $0"
+    ],
     "description": "print / say"
   },
   "رکھو / let": {
-    "prefix": ["رکھو", "rakho", "let", "var"],
-    "body": ["رکھو ${1:نام} = ${2:قدر}"],
+    "prefix": [
+      "رکھو",
+      "rakho",
+      "let",
+      "var"
+    ],
+    "body": [
+      "رکھو ${1:نام} = ${2:قدر}"
+    ],
     "description": "variable declaration"
   },
   "ڈکشنری / dict": {
-    "prefix": ["dict", "ڈکشنری", "map", "object"],
-    "body": ["{ ${1:کلید}: ${2:قدر}$0 }"],
+    "prefix": [
+      "dict",
+      "ڈکشنری",
+      "map",
+      "object"
+    ],
+    "body": [
+      "{ ${1:کلید}: ${2:قدر}$0 }"
+    ],
     "description": "dictionary literal"
   },
   "کوشش / try": {
-    "prefix": ["کوشش", "try", "trycatch"],
+    "prefix": [
+      "کوشش",
+      "try",
+      "trycatch"
+    ],
     "body": [
       "کوشش {",
       "    $1",
@@ -57,12 +119,20 @@
     "description": "try / catch"
   },
   "درآمد / import": {
-    "prefix": ["درآمد", "import"],
-    "body": ["درآمد \"${1:ماڈیول}.zb\" بطور ${2:نام}"],
+    "prefix": [
+      "درآمد",
+      "import"
+    ],
+    "body": [
+      "درآمد \"${1:ماڈیول}.zb\" بطور ${2:نام}"
+    ],
     "description": "import module"
   },
   "FizzBuzz": {
-    "prefix": ["fizzbuzz", "فزبز"],
+    "prefix": [
+      "fizzbuzz",
+      "فزبز"
+    ],
     "body": [
       "ہر i میں 1..30 {",
       "    اگر i % 15 == 0 { کہو \"فزبز\" }",
@@ -72,5 +142,59 @@
       "}"
     ],
     "description": "FizzBuzz loop"
+  },
+  "کلاس / class": {
+    "prefix": [
+      "کلاس",
+      "class"
+    ],
+    "body": [
+      "کلاس ${1:نام} {",
+      "    رکھو ${2:خاصیت} = ${3:قدر}",
+      "    فنکشن ${4:طریقہ}() {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "کلاس/class definition with a field and method"
+  },
+  "ملائیں / match": {
+    "prefix": [
+      "ملائیں",
+      "match"
+    ],
+    "body": [
+      "ملائیں ${1:قدر}",
+      "صورت ${2:نمونہ} {",
+      "    $0",
+      "}",
+      "ورنہ {",
+      "}"
+    ],
+    "description": "match/case with default"
+  },
+  "ورنہ_اگر / elif": {
+    "prefix": [
+      "ورنہ_اگر",
+      "elif"
+    ],
+    "body": [
+      "ورنہ_اگر ${1:شرط} {",
+      "    $0",
+      "}"
+    ],
+    "description": "else-if branch"
+  },
+  "ہر (i، قدر) / indexed for": {
+    "prefix": [
+      "fori",
+      "ہر_انڈیکس"
+    ],
+    "body": [
+      "ہر (${1:i}، ${2:قدر}) میں ${3:فہرست} {",
+      "    $0",
+      "}"
+    ],
+    "description": "indexed for loop (item, index)"
   }
 }

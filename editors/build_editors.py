@@ -33,6 +33,9 @@ from zaban.lexer import _RAW_KEYWORDS  # noqa: E402
 from zaban.tokens import TT  # noqa: E402
 from zaban.builtins import SPECS  # noqa: E402
 
+# Single source of truth for the editor bundle version.
+VERSION = json.loads((HERE / "vscode" / "package.json").read_text(encoding="utf-8"))["version"]
+
 # ---------------------------------------------------------------------------
 # Collect word lists
 # ---------------------------------------------------------------------------
@@ -43,9 +46,9 @@ for word, tt in _RAW_KEYWORDS.items():
 CONTROL_TT = {
     TT.IF, TT.ELSE, TT.WHILE, TT.FOR, TT.IN, TT.RETURN,
     TT.BREAK, TT.CONTINUE, TT.IMPORT, TT.AS, TT.TRY, TT.CATCH,
-    TT.FINALLY, TT.PRINT,
+    TT.FINALLY, TT.PRINT, TT.ELIF, TT.MATCH, TT.CASE,
 }
-DECL_TT = {TT.LET, TT.FUNC}
+DECL_TT = {TT.LET, TT.FUNC, TT.CLASS}
 CONST_TT = {TT.TRUE, TT.FALSE, TT.NULL}
 LOGIC_TT = {TT.AND, TT.OR, TT.NOT}
 
@@ -210,7 +213,7 @@ def write_textmate() -> None:
     info = {
         "CFBundleName": "Zabān",
         "CFBundleIdentifier": "org.zaban-lang.textmate",
-        "CFBundleVersion": "1.1.0",
+        "CFBundleVersion": VERSION,
         "Name": "Zabān",
     }
     with (bundle / "info.plist").open("wb") as fh:

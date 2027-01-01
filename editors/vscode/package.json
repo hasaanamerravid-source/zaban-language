@@ -2,7 +2,7 @@
   "name": "zaban",
   "displayName": "Zabān — اردو programming language",
   "description": "Syntax highlighting, snippets and LSP support (diagnostics, completion, hover, symbols) for the Zabān Urdu/Roman-Urdu programming language.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "zaban-lang",
   "license": "MIT",
   "icon": "icon.png",

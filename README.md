@@ -5,7 +5,7 @@
 [![Zabān preview](docs/assets/preview.png)](docs/index.html)
 
 🌐 **Website:** https://hasaanamerravid-source.github.io/zaban-language/ &nbsp;·&nbsp;
-📦 **Latest release:** [v1.1.0 + VS Code `.vsix`](https://github.com/hasaanamerravid-source/zaban-language/releases/latest)
+📦 **Latest release:** [v1.2.0 + VS Code `.vsix`](https://github.com/hasaanamerravid-source/zaban-language/releases/latest)
 
 **زبان (Zabān)** is a small but *real* programming language with a full
 implementation — lexer, parser, tree-walking interpreter, REPL, standard

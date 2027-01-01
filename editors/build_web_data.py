@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 from zaban.lexer import KEYWORDS  # noqa: E402
 from zaban import translator as T  # noqa: E402
+from zaban import __version__  # noqa: E402
 
 DATA = {
     "keywords": KEYWORDS,
@@ -33,7 +34,7 @@ DATA = {
         "roman": T._ROMAN_BUILTIN,
     },
     "urduDigits": T.URDU_DIGITS,
-    "version": "1.1.0",
+    "version": __version__,
 }
 
 out = ROOT / "docs" / "translator-data.js"
